@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Wiktoria, lecimy</title>
+<meta property="og:title" content="Wiktoria, lecimy">
+<meta property="og:description" content="9 stycznia. Spakuj mały plecak. Reszta to tajemnica.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: list w kopercie. Odliczanie, potem dni jako oś czasu, w sobotę zapieczętowana karta.
+   Kolory z maltańskich łodzi luzzu: granat, żółty pas, czerwień na urodziny. */
+:root{
+  --bg:#F4F6FA; --surface:#FFFFFF; --ink:#12213A; --muted:#5B6B82; --line:#DCE3EC;
+  --blue:#1D5FA8; --blue-soft:#E3EDF8; --yellow:#E9A800; --yellow-soft:#FDF3D2; --red:#C8372D; --red-soft:#FBE5E3; --green:#2E7D5B; --green-soft:#E1F1E9;
+  --seal:#12213A; --seal-ink:#F7F3E8;
+  --display:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){ :root{
+  --bg:#0C1420; --surface:#142030; --ink:#E8EDF4; --muted:#9BAAC0; --line:#24344A;
+  --blue:#7BB1EC; --blue-soft:#1A2D45; --yellow:#F5C842; --yellow-soft:#2F2A15; --red:#F0837A; --red-soft:#3A1F20; --green:#6CC79E; --green-soft:#16302A;
+  --seal:#F2E9D2; --seal-ink:#12213A;
+  color-scheme:dark }}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.6;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:calc(48px + env(safe-area-inset-bottom,0px));
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:680px;margin:0 auto}
+a{color:var(--blue);text-underline-offset:3px}
+a:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:4px}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.12;text-wrap:balance}
+img{max-width:100%}
+
+/* Otwarcie */
+.hero{padding-block:36px 10px;display:grid;gap:16px}
+.stripe{height:8px;max-width:160px;border-radius:4px;background:linear-gradient(90deg,var(--blue) 0 62%,var(--yellow) 62% 80%,var(--red) 80% 100%)}
+.eyebrow{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.hero h1{font-size:clamp(2.3rem,9vw,3.6rem);font-weight:800;letter-spacing:-.025em}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero p{margin:0;max-width:56ch;font-size:1.05rem}
+.count{display:flex;gap:10px;flex-wrap:wrap}
+.count div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-width:76px;display:grid}
+.count b{font-family:var(--display);font-size:1.8rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.count span{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:2px;min-width:0}
+.fact b{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.fact span{font-variant-numeric:tabular-nums}
+
+nav.days{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px;margin-top:22px;border-bottom:1px solid var(--line);display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+nav.days::-webkit-scrollbar{display:none}
+nav.days a{flex:0 0 auto;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:600;font-size:.9rem;white-space:nowrap}
+nav.days a.today{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+
+section{padding-top:32px;scroll-margin-top:64px}
+.dayhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.dayhead h2{font-size:1.65rem;font-weight:800}
+.dayhead .sub{color:var(--muted)}
+.badge{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--red-soft);color:var(--red)}
+.badge.now{background:var(--blue);color:var(--bg)}
+.lead{color:var(--muted);margin:6px 0 16px;max-width:60ch}
+
+ol.tl{list-style:none;margin:0;padding:0}
+.stop{display:grid;grid-template-columns:56px 1fr;gap:12px;position:relative;padding-bottom:20px}
+.stop::before{content:"";position:absolute;left:27px;top:26px;bottom:0;width:2px;background:var(--line)}
+.stop:last-child::before{display:none}
+.stop time{font-variant-numeric:tabular-nums;font-weight:600;font-size:.9rem;color:var(--blue);background:var(--blue-soft);border-radius:6px;text-align:center;padding:3px 0;height:max-content;position:relative;z-index:1}
+.stop .b{min-width:0;display:grid;gap:4px}
+.stop h3{font-size:1.08rem;font-weight:700}
+.stop p{margin:0}
+.stop .hint{color:var(--muted);font-size:.92rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:.8rem;font-weight:600;padding:2px 9px;border-radius:6px;background:var(--surface);border:1px solid var(--line);color:var(--ink);text-decoration:none}
+.chip.walk{background:var(--green-soft);border-color:transparent;color:var(--green)}
+.chip.boat{background:var(--blue-soft);border-color:transparent;color:var(--blue)}
+
+/* Zapieczętowana karta */
+.stop.secret time{background:var(--red);color:var(--bg)}
+.sealed{position:relative;overflow:hidden;border-radius:12px;background:var(--seal);color:var(--seal-ink);padding:20px 18px 18px;display:grid;gap:10px}
+.sealed::after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;
+  background:radial-gradient(circle at 40% 40%, var(--red) 0 48%, transparent 49%);opacity:.9}
+.sealed h3{font-size:1.35rem;color:var(--seal-ink);position:relative;z-index:1;max-width:80%}
+.sealed p{margin:0;position:relative;z-index:1;max-width:46ch}
+.sealed .lock{font-variant-numeric:tabular-nums;font-weight:600;font-size:.9rem;opacity:.8;position:relative;z-index:1}
+.sealed.open{background:var(--red-soft);color:var(--ink)}
+.sealed.open h3{color:var(--red)}
+.sealed.open::after{opacity:.25}
+.clues{list-style:none;margin:0;padding:0;display:grid;gap:4px;position:relative;z-index:1}
+.clues li::before{content:"— ";opacity:.6}
+
+details.alt{margin-top:4px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+details.alt summary{cursor:pointer;font-family:var(--display);font-weight:700}
+details.alt p{margin:10px 0 0}
+
+.block{padding-top:36px}
+.block h2{font-size:1.4rem;font-weight:800;margin-bottom:12px}
+.check{list-style:none;margin:0;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:10px;display:grid;gap:2px}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:8px;border-radius:6px;cursor:pointer}
+.check input{margin-top:3px;width:18px;height:18px;accent-color:var(--blue);flex:0 0 auto}
+.check input:checked + span{color:var(--muted);text-decoration:line-through}
+.check small{display:block;color:var(--muted)}
+.words{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.word{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.word b{font-family:var(--display);font-size:1.1rem;display:block}
+.word span{color:var(--muted);font-size:.88rem}
+.word.big{grid-column:1/-1;background:var(--red-soft);border-color:var(--red)}
+.word.big b{color:var(--red);font-size:1.35rem}
+footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="stripe" aria-hidden="true"></div>
+    <div class="eyebrow">Zaproszenie · 9–12 stycznia</div>
+    <h1>Wiktoria, lecimy <em>na Maltę.</em></h1>
+    <p>Wyspa, na której w styczniu jest szesnaście stopni, morze ma kolor, którego nie ma w Polsce, a miasta zbudowali rycerze. Trzy noce, sami we dwoje. Większość planu jest poniżej. Jednej rzeczy tu nie znajdziesz.</p>
+    <div class="count" id="count" aria-live="polite">
+      <div><b id="cd-d">–</b><span>dni</span></div>
+      <div><b id="cd-h">–</b><span>godzin</span></div>
+      <div><b id="cd-m">–</b><span>minut</span></div>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>Wylot</b><span>sob 9.01, Katowice 14:00</span></div>
+      <div class="fact"><b>Powrót</b><span>wt 12.01, Kraków 12:10</span></div>
+      <div class="fact"><b>Bagaż</b><span>mały plecak, nic więcej</span></div>
+    </div>
+  </header>
+
+  <nav class="days" aria-label="Dni wyjazdu">
+    <a href="#sob" data-day="2027-01-09">Sobota 🎂</a>
+    <a href="#nd" data-day="2027-01-10">Niedziela</a>
+    <a href="#pon" data-day="2027-01-11">Poniedziałek</a>
+    <a href="#wt" data-day="2027-01-12">Wtorek</a>
+    <a href="#spakuj">Spakuj</a>
+  </nav>
+
+  <section id="sob" data-day="2027-01-09">
+    <div class="dayhead"><h2>Sobota 9.01</h2><span class="sub">Twój dzień</span><span class="badge">Urodziny</span></div>
+    <p class="lead">Wylot po południu, lądowanie o zmierzchu. Wieczór należy do Ciebie, choć nie wszystko w nim zależy od Ciebie.</p>
+    <ol class="tl">
+      <li class="stop"><time>14:00</time><div class="b">
+        <h3>Katowice, bramka do ciepła</h3>
+        <p>Tylko mały plecak. Odprawa jest już zrobiona.</p>
+      </div></li>
+      <li class="stop"><time>16:50</time><div class="b">
+        <h3>Malta</h3>
+        <p>Pierwszy oddech śródziemnomorskiego powietrza. Do hotelu mamy dwadzieścia minut.</p>
+      </div></li>
+      <li class="stop"><time>18:00</time><div class="b">
+        <h3>Hotel nad zatoką</h3>
+        <p>Masz godzinę. Ubierz się ładnie, ale w butach, w których da się chodzić.</p>
+      </div></li>
+      <li class="stop"><time>19:00</time><div class="b">
+        <h3>Spacer brzegiem morza</h3>
+        <p>Po drugiej stronie wody świeci stolica. Dokąd idziemy? Nie pytaj.</p>
+        <div class="chips"><span class="chip walk">pieszo</span></div>
+      </div></li>
+      <li class="stop secret"><time>20:00</time><div class="b">
+        <div class="sealed" id="secret">
+          <h3>Niespodzianka</h3>
+          <p>Ta karta jest zapieczętowana. Otworzy się sama w sobotę o 20:00, ani minuty wcześniej.</p>
+          <ul class="clues">
+            <li>będzie widok na wodę</li>
+            <li>będą kolorowe łodzie</li>
+            <li>reszta zostaje tajemnicą</li>
+          </ul>
+          <div class="lock" id="secret-lock">Do otwarcia: –</div>
+        </div>
+      </div></li>
+      <li class="stop"><time>później</time><div class="b">
+        <h3>Noc jest młoda</h3>
+        <p>Sobota, wyspa i dzielnica, w której nikt nie chodzi wcześnie spać. Zobaczymy, ile masz siły.</p>
+      </div></li>
+    </ol>
+  </section>
+
+  <section id="nd" data-day="2027-01-10">
+    <div class="dayhead"><h2>Niedziela 10.01</h2><span class="sub">Ryby, skały i trzy miasta</span></div>
+    <p class="lead">Jedyny dzień tygodnia, kiedy w porcie odbywa się to, po co tam jedziemy.</p>
+    <ol class="tl">
+      <li class="stop"><time>9:30</time><div class="b">
+        <h3>Marsaxlokk</h3>
+        <p>Wioska rybacka i niedzielny targ. W porcie kołyszą się luzzu, niebiesko-żółte łodzie z okiem namalowanym na dziobie, żeby widziały drogę do domu.</p>
+      </div></li>
+      <li class="stop"><time>11:00</time><div class="b">
+        <h3>Basen wykuty przez morze</h3>
+        <p>Trzy kwadranse ścieżką po skałach do St Peter's Pool. Turkusowa woda, białe półki skalne. Kąpiel tylko dla odważnych, woda ma szesnaście stopni.</p>
+        <div class="chips"><span class="chip walk">ok. 45 min pieszo</span></div>
+      </div></li>
+      <li class="stop"><time>13:00</time><div class="b">
+        <h3>Lunch w porcie</h3>
+        <p>Ryba dnia albo ftira, czyli maltańska kanapka, której nie da się zjeść elegancko.</p>
+      </div></li>
+      <li class="stop"><time>15:00</time><div class="b">
+        <h3>Trzy Miasta</h3>
+        <p>Krótki rejs przez Wielki Port do Birgu i Senglei. Wąskie uliczki z kolorowymi drzwiami i ogród Gardjola na samym cyplu, z widokiem, który jest na każdej pocztówce z Malty.</p>
+        <div class="chips"><span class="chip boat">prom przez port</span></div>
+      </div></li>
+      <li class="stop"><time>17:15</time><div class="b">
+        <h3>Zachód słońca nad Vallettą</h3>
+        <p>Ogrody Upper Barrakka, najwyższy taras nad portem. Potem kolacja w stolicy.</p>
+      </div></li>
+    </ol>
+  </section>
+
+  <section id="pon" data-day="2027-01-11">
+    <div class="dayhead"><h2>Poniedziałek 11.01</h2><span class="sub">Rycerze, cisza i krawędź wyspy</span></div>
+    <p class="lead">Rano złoto, w południe huk armat, wieczorem dwieście pięćdziesiąt metrów nad morzem.</p>
+    <ol class="tl">
+      <li class="stop"><time>8:30</time><div class="b">
+        <h3>Do stolicy promem</h3>
+        <p>Valletta wyrasta prosto z wody. Najlepiej oglądać ją właśnie od strony morza.</p>
+        <div class="chips"><span class="chip boat">10 min promem</span></div>
+      </div></li>
+      <li class="stop"><time>9:00</time><div class="b">
+        <h3>Konkatedra św. Jana</h3>
+        <p>Z zewnątrz skromna, w środku cała ze złota. Na podłodze marmurowe nagrobki rycerzy, w oratorium jedyny obraz, który Caravaggio podpisał.</p>
+      </div></li>
+      <li class="stop"><time>12:00</time><div class="b">
+        <h3>Strzał w południe</h3>
+        <p>Armaty nad portem strzelają punktualnie o dwunastej. Lepiej nie stać tuż obok.</p>
+      </div></li>
+      <li class="stop"><time>14:00</time><div class="b">
+        <h3>Mdina, Ciche Miasto</h3>
+        <p>Dawna stolica w murach, w której prawie nie jeżdżą samochody. Przed wejściem obowiązkowe pastizzi, ciepłe ciasto francuskie z ricottą za jedno euro.</p>
+      </div></li>
+      <li class="stop"><time>17:15</time><div class="b">
+        <h3>Klify Dingli</h3>
+        <p>Najwyższe klify wyspy i słońce wpadające do morza. Ostatni zachód tego wyjazdu.</p>
+      </div></li>
+    </ol>
+    <details class="alt">
+      <summary>Wersja na wyjątkowo słoneczny dzień</summary>
+      <p>Jeśli pogoda dopisze, zamiast tego może być Gozo, sąsiednia wyspa z twierdzą na wzgórzu i plażą z czerwonym piaskiem. Decyzja zapadnie rano przy śniadaniu.</p>
+    </details>
+  </section>
+
+  <section id="wt" data-day="2027-01-12">
+    <div class="dayhead"><h2>Wtorek 12.01</h2><span class="sub">Powrót</span></div>
+    <ol class="tl">
+      <li class="stop"><time>7:30</time><div class="b">
+        <h3>Ostatnie spojrzenie na zatokę</h3>
+        <p>Wczesna pobudka, kawa na wynos i na lotnisko.</p>
+      </div></li>
+      <li class="stop"><time>12:10</time><div class="b">
+        <h3>Kraków</h3>
+        <p>Z powrotem w zimie, ale z opalenizną na nosie.</p>
+      </div></li>
+    </ol>
+  </section>
+
+  <div class="block" id="spakuj">
+    <h2>Co spakować</h2>
+    <ul class="check" id="checklist">
+      <li><label><input type="checkbox" id="w-id"><span>Dowód osobisty</span></label></li>
+      <li><label><input type="checkbox" id="w-bag"><span>Mały plecak<small>maks. 40×20×25 cm, musi zmieścić się pod siedzeniem</small></span></label></li>
+      <li><label><input type="checkbox" id="w-dress"><span>Coś ładnego na sobotni wieczór<small>i buty, w których da się przejść kawałek</small></span></label></li>
+      <li><label><input type="checkbox" id="w-shoes"><span>Wygodne buty na cały dzień chodzenia</span></label></li>
+      <li><label><input type="checkbox" id="w-jacket"><span>Lekka kurtka<small>w dzień ok. 16°C, wieczorem chłodniej i wietrznie</small></span></label></li>
+      <li><label><input type="checkbox" id="w-sun"><span>Okulary przeciwsłoneczne</span></label></li>
+      <li><label><input type="checkbox" id="w-swim"><span>Strój kąpielowy<small>tylko jeśli odwaga pozwoli</small></span></label></li>
+    </ul>
+  </div>
+
+  <div class="block">
+    <h2>Trochę maltańskiego</h2>
+    <div class="words">
+      <div class="word big"><b>Għeluq sninek it-tajjeb!</b><span>Wszystkiego najlepszego z okazji urodzin</span></div>
+      <div class="word"><b>Bonġu</b><span>Dzień dobry</span></div>
+      <div class="word"><b>Grazzi</b><span>Dziękuję</span></div>
+      <div class="word"><b>Saħħa!</b><span>Na zdrowie</span></div>
+    </div>
+  </div>
+
+  <footer>Nie zdradzaj nikomu, co jest w zapieczętowanej karcie. I tak nie wiesz.</footer>
+</div>
+
+<script>
+(function(){
+  // Czas na Malcie i w Polsce w styczniu to ten sam CET (UTC+1).
+  var DEPART = new Date("2027-01-09T14:00:00+01:00").getTime();
+  var REVEAL = new Date("2027-01-09T20:00:00+01:00").getTime();
+  var dEl=document.getElementById("cd-d"), hEl=document.getElementById("cd-h"), mEl=document.getElementById("cd-m");
+  var secret=document.getElementById("secret"), lock=document.getElementById("secret-lock");
+
+  function parts(ms){ms=Math.max(0,ms);var m=Math.floor(ms/60000);return {d:Math.floor(m/1440),h:Math.floor(m%1440/60),m:m%60}}
+  function tick(){
+    var now=Date.now(), p=parts(DEPART-now);
+    dEl.textContent=p.d; hEl.textContent=p.h; mEl.textContent=p.m;
+    if(now>=REVEAL){
+      if(!secret.classList.contains("open")){
+        secret.classList.add("open");
+        secret.innerHTML='<h3>Wszystkiego najlepszego, Wiktoria! 🎂</h3><p>Pieczęć złamana. Rozejrzyj się, niespodzianka właśnie się zaczyna.</p>';
+      }
+    } else {
+      var q=parts(REVEAL-now);
+      lock.textContent="Do otwarcia: "+q.d+" d "+q.h+" godz "+q.m+" min";
+    }
+  }
+  tick(); setInterval(tick,30000);
+
+  // Podświetl dzisiejszy dzień podczas wyjazdu
+  var t=new Date(), iso=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");
+  document.querySelectorAll('nav.days a[data-day="'+iso+'"]').forEach(function(a){a.classList.add("today")});
+  var head=document.querySelector('section[data-day="'+iso+'"] .dayhead');
+  if(head){var b=document.createElement("span");b.className="badge now";b.textContent="Dziś";head.appendChild(b)}
+
+  // Odhaczone rzeczy zapamiętuje ten telefon
+  var KEY="wiktoria-malta-pack", saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){}
+  document.querySelectorAll("#checklist input").forEach(function(box){
+    if(saved[box.id]) box.checked=true;
+    box.addEventListener("change",function(){saved[box.id]=box.checked;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}});
+  });
+})();
+</script>
+</body>
+</html>
