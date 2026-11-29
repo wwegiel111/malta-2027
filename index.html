@@ -4,262 +4,397 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B3D73">
 <title>Wiktoria, lecimy</title>
 <meta property="og:title" content="Wiktoria, lecimy">
 <meta property="og:description" content="9 stycznia. Spakuj mały plecak. Reszta to tajemnica.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap">
-<style>
-/* Layout: list w kopercie. Odliczanie, potem dni jako oś czasu, w sobotę zapieczętowana karta.
-   Kolory z maltańskich łodzi luzzu: granat, żółty pas, czerwień na urodziny. */
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@400;500;600;700&display=swap">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}
+/* Layout: pasy na całą szerokość (morski nagłówek, pas płytek madum), treść w jednej kolumnie 760px.
+   Kolory z łodzi luzzu i maltańskiego wapienia: granat kadłuba, żółty pas, czerwień i zieleń burty. */
 :root{
-  --bg:#F4F6FA; --surface:#FFFFFF; --ink:#12213A; --muted:#5B6B82; --line:#DCE3EC;
-  --blue:#1D5FA8; --blue-soft:#E3EDF8; --yellow:#E9A800; --yellow-soft:#FDF3D2; --red:#C8372D; --red-soft:#FBE5E3; --green:#2E7D5B; --green-soft:#E1F1E9;
-  --seal:#12213A; --seal-ink:#F7F3E8;
-  --display:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;
-  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
-  color-scheme:light;
+  --page:#F6F8FB; --surface:#FFFFFF; --ink:#10223D; --muted:#56677F; --line:#DAE2EC;
+  --sea:#0B3D73; --sea-ink:#F4EBD6; --sea-soft:#1D5A9E;
+  --stone:#E9D9B4; --stone-ink:#5A4A2A;
+  --blue:#1B5EA6; --blue-soft:#E2ECF8;
+  --yellow:#E3A400; --yellow-soft:#FCF1D0;
+  --red:#C8372D; --red-soft:#FBE4E1;
+  --green:#23805A; --green-soft:#DFF1E8;
+  --map-sea:#D6E6F5; --map-land:#EEE0BF; --map-coast:#B79C66; --map-label:#6C5A35; --pin-base:#6B3FA0;
+  --display:"DM Serif Display", Georgia, "Times New Roman", serif;
+  --body:"Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
-@media (prefers-color-scheme: dark){ :root{
-  --bg:#0C1420; --surface:#142030; --ink:#E8EDF4; --muted:#9BAAC0; --line:#24344A;
-  --blue:#7BB1EC; --blue-soft:#1A2D45; --yellow:#F5C842; --yellow-soft:#2F2A15; --red:#F0837A; --red-soft:#3A1F20; --green:#6CC79E; --green-soft:#16302A;
-  --seal:#F2E9D2; --seal-ink:#12213A;
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --page:#0A1422; --surface:#122035; --ink:#E9EEF5; --muted:#9CAAC0; --line:#22344C;
+  --sea:#071F3D; --sea-ink:#F1E6CC; --sea-soft:#164A86;
+  --stone:#C9B486; --stone-ink:#2A2210;
+  --blue:#7DB3EE; --blue-soft:#17304F;
+  --yellow:#F2C445; --yellow-soft:#2E2812;
+  --red:#F2867C; --red-soft:#3A1E1F;
+  --green:#6DCB9F; --green-soft:#132F25;
+  --map-sea:#0D2340; --map-land:#3B3423; --map-coast:#7E6A40; --map-label:#D9C79D; --pin-base:#A57BE0;
   color-scheme:dark }}
+:root[data-theme="dark"]{
+  --page:#0A1422; --surface:#122035; --ink:#E9EEF5; --muted:#9CAAC0; --line:#22344C;
+  --sea:#071F3D; --sea-ink:#F1E6CC; --sea-soft:#164A86;
+  --stone:#C9B486; --stone-ink:#2A2210;
+  --blue:#7DB3EE; --blue-soft:#17304F;
+  --yellow:#F2C445; --yellow-soft:#2E2812;
+  --red:#F2867C; --red-soft:#3A1E1F;
+  --green:#6DCB9F; --green-soft:#132F25;
+  --map-sea:#0D2340; --map-land:#3B3423; --map-coast:#7E6A40; --map-label:#D9C79D; --pin-base:#A57BE0;
+  color-scheme:dark }
+
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.6;
-  padding-top:env(safe-area-inset-top,0px);padding-bottom:calc(48px + env(safe-area-inset-bottom,0px));
-  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
-.wrap{max-width:680px;margin:0 auto}
+body{background:var(--page);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--sea)}
+.in{max-width:760px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
 a{color:var(--blue);text-underline-offset:3px}
-a:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:4px}
-h1,h2,h3{font-family:var(--display);margin:0;line-height:1.12;text-wrap:balance}
-img{max-width:100%}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,label:focus-within{outline:2px solid var(--blue);outline-offset:2px;border-radius:6px}
+h1,h2,h3{margin:0;text-wrap:balance}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(1.7rem,5.4vw,2.2rem);line-height:1.1}
+h3{font-family:var(--body);font-weight:600;font-size:1.06rem;line-height:1.3}
+p{margin:0}
+.eyebrow{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+.muted{color:var(--muted)}
+img,svg{max-width:100%}
+button{font:inherit;color:inherit}
 
-/* Otwarcie */
-.hero{padding-block:36px 10px;display:grid;gap:16px}
-.stripe{height:8px;max-width:160px;border-radius:4px;background:linear-gradient(90deg,var(--blue) 0 62%,var(--yellow) 62% 80%,var(--red) 80% 100%)}
-.eyebrow{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
-.hero h1{font-size:clamp(2.3rem,9vw,3.6rem);font-weight:800;letter-spacing:-.025em}
-.hero h1 em{font-style:normal;color:var(--red)}
-.hero p{margin:0;max-width:56ch;font-size:1.05rem}
-.count{display:flex;gap:10px;flex-wrap:wrap}
-.count div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-width:76px;display:grid}
-.count b{font-family:var(--display);font-size:1.8rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
-.count span{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
-.fact{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:2px;min-width:0}
-.fact b{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+/* Nagłówek: morze, płytki madum na dole */
+.hero{background:var(--sea);color:var(--sea-ink);margin-top:calc(-1 * env(safe-area-inset-top, 0px));padding-top:calc(env(safe-area-inset-top, 0px) + 40px);position:relative;overflow:hidden}
+.hero .in{padding-block:0 34px;display:grid;gap:18px;position:relative;z-index:1}
+.hero h1{font-family:var(--display);font-weight:400;font-size:clamp(2.6rem,11vw,4.6rem);line-height:.98;letter-spacing:-.01em}
+.hero h1 em{font-style:italic;color:var(--stone)}
+.hero p{max-width:54ch;font-size:1.06rem;opacity:.92}
+.hero .eye{position:absolute;right:-60px;top:24px;width:260px;opacity:.12;z-index:0;color:var(--sea-ink)}
+.tiles{height:26px;background-color:#F3E7CC;background-size:26px 26px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' fill='%23F3E7CC'/%3E%3Cpath d='M24 5 L43 24 L24 43 L5 24Z' fill='%231B5EA6'/%3E%3Cpath d='M24 13 L35 24 L24 35 L13 24Z' fill='%23F3E7CC'/%3E%3Ccircle cx='24' cy='24' r='5' fill='%23C8372D'/%3E%3Cpath d='M0 0h11a11 11 0 0 1-11 11z M48 0v11a11 11 0 0 1-11-11z M0 48v-11a11 11 0 0 1 11 11z M48 48h-11a11 11 0 0 1 11-11z' fill='%23E3A400'/%3E%3C/svg%3E")}
+.tiles.thin{height:13px;background-size:13px 13px}
+
+.count{display:flex;gap:8px;flex-wrap:wrap}
+.count div{border:1px solid color-mix(in srgb, var(--sea-ink) 30%, transparent);border-radius:12px;padding:10px 14px 8px;min-width:78px;display:grid}
+.count b{font-family:var(--display);font-weight:400;font-size:2.1rem;line-height:1;font-variant-numeric:tabular-nums}
+.count span{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.fact{background:color-mix(in srgb, var(--sea-ink) 9%, transparent);border-radius:12px;padding:10px 14px;display:grid;gap:1px;min-width:0}
+.fact b{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;opacity:.75;font-weight:600}
 .fact span{font-variant-numeric:tabular-nums}
 
-nav.days{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px;margin-top:22px;border-bottom:1px solid var(--line);display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
-nav.days::-webkit-scrollbar{display:none}
-nav.days a{flex:0 0 auto;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:600;font-size:.9rem;white-space:nowrap}
-nav.days a.today{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+/* Pasek nawigacji */
+nav.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:color-mix(in srgb, var(--page) 92%, transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.bar .in{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-block:10px}
+nav.bar .in::-webkit-scrollbar{display:none}
+nav.bar a{flex:0 0 auto;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 13px;font-weight:500;font-size:.9rem;white-space:nowrap}
+nav.bar a.today{background:var(--sea);color:var(--sea-ink);border-color:var(--sea)}
 
-section{padding-top:32px;scroll-margin-top:64px}
-.dayhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
-.dayhead h2{font-size:1.65rem;font-weight:800}
-.dayhead .sub{color:var(--muted)}
-.badge{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--red-soft);color:var(--red)}
-.badge.now{background:var(--blue);color:var(--bg)}
-.lead{color:var(--muted);margin:6px 0 16px;max-width:60ch}
+section{scroll-margin-top:62px}
+.sec{padding-block:40px 0}
+.sec > .in{display:grid;gap:14px}
+.lead{color:var(--muted);max-width:60ch}
 
-ol.tl{list-style:none;margin:0;padding:0}
-.stop{display:grid;grid-template-columns:56px 1fr;gap:12px;position:relative;padding-bottom:20px}
-.stop::before{content:"";position:absolute;left:27px;top:26px;bottom:0;width:2px;background:var(--line)}
+/* Mapa */
+.mapbox{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.maptools{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}
+.seg{display:inline-flex;background:var(--page);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:transparent;border-radius:999px;padding:5px 12px;font-size:.88rem;font-weight:600;cursor:pointer;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--sea);color:var(--sea-ink)}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin-left:auto}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+svg.map{display:block;width:100%;height:auto;background:var(--map-sea);touch-action:manipulation}
+svg.map .land{fill:var(--map-land);stroke:var(--map-coast);stroke-width:2;stroke-linejoin:round}
+svg.map .label{fill:var(--map-label);font-family:var(--display);font-size:30px;letter-spacing:.06em}
+svg.map .label.small{font-family:var(--body);font-size:22px;font-weight:600;letter-spacing:.02em}
+svg.map .wave{fill:none;stroke:var(--map-coast);stroke-width:2;opacity:.35;stroke-linecap:round}
+svg.map .pin{cursor:pointer}
+svg.map .pin circle.dot{stroke:#FFFFFF;stroke-width:4}
+svg.map .pin text{fill:#fff;font-family:var(--body);font-weight:700;font-size:20px;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+svg.map .pin .halo{fill:none;stroke:var(--ink);stroke-width:3;opacity:0}
+svg.map .pin.on .halo{opacity:.9}
+svg.map .pin:focus{outline:none}
+svg.map .pin:focus-visible .halo{opacity:.9}
+.placecard{padding:14px 16px;display:grid;gap:6px;border-top:1px solid var(--line);min-height:110px}
+.placecard .tag{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.placecard a.go{justify-self:start;font-weight:600;font-size:.9rem}
+.placelist{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 12px}
+.placelist button{border:1px solid var(--line);background:var(--page);border-radius:999px;padding:4px 11px;font-size:.84rem;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.placelist button i{width:9px;height:9px;border-radius:50%;display:inline-block}
+
+/* Dni */
+.dayhead{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:end}
+.daynum{font-family:var(--display);font-size:4.2rem;line-height:.8;color:var(--c, var(--blue));grid-row:span 2}
+.dayhead .eyebrow{color:var(--c, var(--blue))}
+.dayhead h2{font-size:clamp(1.5rem,4.8vw,1.9rem)}
+.badge{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--red-soft);color:var(--red);vertical-align:middle;margin-left:6px}
+.badge.now{background:var(--sea);color:var(--sea-ink)}
+ol.tl{list-style:none;margin:6px 0 0;padding:0}
+.stop{display:grid;grid-template-columns:58px 1fr;gap:12px;position:relative;padding-bottom:20px}
+.stop::before{content:"";position:absolute;left:28px;top:28px;bottom:0;width:2px;background:repeating-linear-gradient(to bottom,var(--line) 0 6px,transparent 6px 11px)}
 .stop:last-child::before{display:none}
-.stop time{font-variant-numeric:tabular-nums;font-weight:600;font-size:.9rem;color:var(--blue);background:var(--blue-soft);border-radius:6px;text-align:center;padding:3px 0;height:max-content;position:relative;z-index:1}
-.stop .b{min-width:0;display:grid;gap:4px}
-.stop h3{font-size:1.08rem;font-weight:700}
-.stop p{margin:0}
-.stop .hint{color:var(--muted);font-size:.92rem}
+.stop time{font-variant-numeric:tabular-nums;font-weight:600;font-size:.88rem;color:var(--c, var(--blue));background:var(--surface);border:1.5px solid var(--c, var(--blue));border-radius:8px;text-align:center;padding:3px 0;height:max-content;position:relative;z-index:1}
+.stop.key time{background:var(--c, var(--blue));color:var(--page)}
+.stop .b{min-width:0;display:grid;gap:5px}
+.stop .note{color:var(--muted);font-size:.93rem}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font-size:.8rem;font-weight:600;padding:2px 9px;border-radius:6px;background:var(--surface);border:1px solid var(--line);color:var(--ink);text-decoration:none}
-.chip.walk{background:var(--green-soft);border-color:transparent;color:var(--green)}
+.chip{font-size:.8rem;font-weight:600;padding:2px 9px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chip.bus{background:var(--yellow-soft);border-color:transparent}
 .chip.boat{background:var(--blue-soft);border-color:transparent;color:var(--blue)}
+.chip.walk{background:var(--green-soft);border-color:transparent;color:var(--green)}
+.chip.car{background:var(--page)}
+a.chip:hover{border-color:var(--blue)}
+
+details.alt{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+details.alt summary{cursor:pointer;font-weight:600}
+details.alt[open] summary{margin-bottom:10px}
+details.alt ul{margin:0;padding-left:18px;display:grid;gap:6px}
 
 /* Zapieczętowana karta */
-.stop.secret time{background:var(--red);color:var(--bg)}
-.sealed{position:relative;overflow:hidden;border-radius:12px;background:var(--seal);color:var(--seal-ink);padding:20px 18px 18px;display:grid;gap:10px}
-.sealed::after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;
-  background:radial-gradient(circle at 40% 40%, var(--red) 0 48%, transparent 49%);opacity:.9}
-.sealed h3{font-size:1.35rem;color:var(--seal-ink);position:relative;z-index:1;max-width:80%}
-.sealed p{margin:0;position:relative;z-index:1;max-width:46ch}
-.sealed .lock{font-variant-numeric:tabular-nums;font-weight:600;font-size:.9rem;opacity:.8;position:relative;z-index:1}
+.sealed{position:relative;border-radius:16px;background:var(--sea);color:var(--sea-ink);padding:22px 18px 18px 18px;display:grid;gap:10px;overflow:hidden}
+.sealed .seal{position:absolute;right:14px;top:14px;width:78px;height:78px}
+.sealed h3{font-family:var(--display);font-weight:400;font-size:1.7rem;max-width:calc(100% - 90px)}
+.sealed p,.sealed ul{max-width:calc(100% - 20px)}
+.sealed ul{list-style:none;margin:0;padding:0;display:grid;gap:2px;opacity:.9}
+.sealed li::before{content:"✦ ";color:var(--stone)}
+.sealed .lock{font-variant-numeric:tabular-nums;font-size:.88rem;opacity:.75}
 .sealed.open{background:var(--red-soft);color:var(--ink)}
 .sealed.open h3{color:var(--red)}
-.sealed.open::after{opacity:.25}
-.clues{list-style:none;margin:0;padding:0;display:grid;gap:4px;position:relative;z-index:1}
-.clues li::before{content:"— ";opacity:.6}
 
-details.alt{margin-top:4px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
-details.alt summary{cursor:pointer;font-family:var(--display);font-weight:700}
-details.alt p{margin:10px 0 0}
+/* Karty i siatki */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:5px;align-content:start;min-width:0}
+.card .k{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.card .price{font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums}
 
-.block{padding-top:36px}
-.block h2{font-size:1.4rem;font-weight:800;margin-bottom:12px}
-.check{list-style:none;margin:0;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:10px;display:grid;gap:2px}
-.check label{display:flex;gap:10px;align-items:flex-start;padding:8px;border-radius:6px;cursor:pointer}
-.check input{margin-top:3px;width:18px;height:18px;accent-color:var(--blue);flex:0 0 auto}
+/* Fotobingo */
+.bingo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bingo label{position:relative;aspect-ratio:1/1;border-radius:14px;border:1px solid var(--line);background:var(--surface);padding:10px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;overflow:hidden;max-width:100%}
+.bingo input{position:absolute;opacity:0;pointer-events:none}
+.bingo .n{font-family:var(--display);font-size:1.6rem;line-height:1;color:var(--c,var(--blue))}
+.bingo .t{font-size:.84rem;font-weight:600;line-height:1.25}
+.bingo .w{font-size:.72rem;color:var(--muted)}
+.bingo input:checked ~ .stamp{opacity:1;transform:rotate(-14deg) scale(1)}
+.bingo .stamp{position:absolute;inset:auto 8px 10px auto;border:2px solid var(--red);color:var(--red);border-radius:8px;padding:1px 6px;font-weight:700;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;opacity:0;transform:rotate(-14deg) scale(1.4);transition:all .18s ease;background:var(--surface)}
+.bingo label:has(input:checked){border-color:var(--red)}
+.bingo-tips{display:grid;gap:10px}
+.tip{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start}
+.tip .n{font-family:var(--display);font-size:1.4rem;line-height:1.1;color:var(--c,var(--blue))}
+.score{font-weight:600}
+
+/* Jedzenie, ciekawostki */
+.food{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.food .card b{font-family:var(--display);font-weight:400;font-size:1.3rem}
+.facts-list{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:f}
+.facts-list li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px 12px 54px;position:relative;counter-increment:f}
+.facts-list li::before{content:counter(f);position:absolute;left:16px;top:8px;font-family:var(--display);font-size:1.8rem;color:var(--yellow)}
+
+/* Lista */
+.check{list-style:none;margin:0;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:14px;display:grid;gap:2px}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:8px;border-radius:8px;cursor:pointer}
+.check input{margin-top:4px;width:18px;height:18px;accent-color:var(--sea-soft);flex:0 0 auto}
 .check input:checked + span{color:var(--muted);text-decoration:line-through}
-.check small{display:block;color:var(--muted)}
+.check small{display:block;color:var(--muted);font-size:.86rem}
+
 .words{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.word{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
-.word b{font-family:var(--display);font-size:1.1rem;display:block}
+.word{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.word b{font-family:var(--display);font-weight:400;font-size:1.35rem;display:block;line-height:1.2}
 .word span{color:var(--muted);font-size:.88rem}
-.word.big{grid-column:1/-1;background:var(--red-soft);border-color:var(--red)}
-.word.big b{color:var(--red);font-size:1.35rem}
-footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
-@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+.word.big{grid-column:1/-1;background:var(--sea);border-color:var(--sea);color:var(--sea-ink)}
+.word.big b{font-size:clamp(1.6rem,6vw,2.2rem)}
+.word.big span{color:var(--sea-ink);opacity:.8}
+
+.tablewrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.93rem}
+th,td{text-align:left;padding:9px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+td.num{text-align:right;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+tr.total td{font-weight:700}
+
+footer{margin-top:48px}
+footer .in{padding-block:22px 40px;color:var(--muted);font-size:.9rem;display:grid;gap:6px}
+
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.bingo .stamp{transition:none}}
+@media (max-width:420px){ .daynum{font-size:3.4rem} .bingo .t{font-size:.78rem} .bingo .w{display:none} }
 </style>
 </head>
 <body>
-<div class="wrap">
-
-  <header class="hero">
-    <div class="stripe" aria-hidden="true"></div>
-    <div class="eyebrow">Zaproszenie · 9–12 stycznia</div>
-    <h1>Wiktoria, lecimy <em>na Maltę.</em></h1>
-    <p>Wyspa, na której w styczniu jest szesnaście stopni, morze ma kolor, którego nie ma w Polsce, a miasta zbudowali rycerze. Trzy noce, sami we dwoje. Większość planu jest poniżej. Jednej rzeczy tu nie znajdziesz.</p>
-    <div class="count" id="count" aria-live="polite">
+<header class="hero">
+  <svg class="eye" viewBox="0 0 200 110" aria-hidden="true"><path d="M20 22 Q100 -18 180 22" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M8 58 Q100 -6 192 58 Q100 118 8 58Z" fill="none" stroke="currentColor" stroke-width="6"/><circle cx="100" cy="58" r="24" fill="none" stroke="currentColor" stroke-width="6"/><circle cx="100" cy="58" r="10" fill="currentColor"/></svg>
+  <div class="in">
+    <div class="eyebrow">Zaproszenie · 9–12 stycznia 2027</div>
+    <h1>Wiktoria,<br>lecimy <em>na Maltę.</em></h1>
+    <p>Wyspa, na której w styczniu jest szesnaście stopni, rybackie łodzie mają namalowane oczy, a całe miasta zbudowali rycerze. Trzy noce, sami we dwoje. Prawie cały plan jest poniżej. Jednej rzeczy tu nie znajdziesz.</p>
+    <div class="count" aria-live="polite">
       <div><b id="cd-d">–</b><span>dni</span></div>
       <div><b id="cd-h">–</b><span>godzin</span></div>
       <div><b id="cd-m">–</b><span>minut</span></div>
     </div>
     <div class="facts">
-      <div class="fact"><b>Wylot</b><span>sob 9.01, Katowice 14:00</span></div>
-      <div class="fact"><b>Powrót</b><span>wt 12.01, Kraków 12:10</span></div>
+      <div class="fact"><b>Wylot</b><span>sob 9.01 · Katowice 14:00</span></div>
+      <div class="fact"><b>Powrót</b><span>wt 12.01 · Kraków 12:10</span></div>
       <div class="fact"><b>Bagaż</b><span>mały plecak, nic więcej</span></div>
     </div>
-  </header>
+  </div>
+</header>
+<div class="tiles" aria-hidden="true"></div>
 
-  <nav class="days" aria-label="Dni wyjazdu">
+<nav class="bar" aria-label="Sekcje">
+  <div class="in">
+    <a href="#mapa">Mapa</a>
     <a href="#sob" data-day="2027-01-09">Sobota 🎂</a>
     <a href="#nd" data-day="2027-01-10">Niedziela</a>
     <a href="#pon" data-day="2027-01-11">Poniedziałek</a>
     <a href="#wt" data-day="2027-01-12">Wtorek</a>
+    <a href="#bingo">Fotobingo</a>
+    <a href="#smaki">Smaki</a>
     <a href="#spakuj">Spakuj</a>
-  </nav>
+  </div>
+</nav>
 
-  <section id="sob" data-day="2027-01-09">
-    <div class="dayhead"><h2>Sobota 9.01</h2><span class="sub">Twój dzień</span><span class="badge">Urodziny</span></div>
-    <p class="lead">Wylot po południu, lądowanie o zmierzchu. Wieczór należy do Ciebie, choć nie wszystko w nim zależy od Ciebie.</p>
+<section id="mapa" class="sec">
+  <div class="in">
+    <div class="eyebrow muted">Gdzie będziemy</div>
+    <h2>Mapa wyprawy</h2>
+    <p class="lead">Malta jest tak mała, że z jednego końca na drugi jedzie się godzinę. Dotknij punktu, żeby zobaczyć, co tam czeka. Literka V przybliża okolice Valletty.</p>
+    <div class="mapbox">
+      <div class="maptools">
+        <div class="seg" role="group" aria-label="Widok mapy"><button type="button" data-view="main" aria-pressed="true">Wyspy</button><button type="button" data-view="port" aria-pressed="false">Port Valletty</button></div>
+        <div class="legend"><span><i style="background:var(--red)"></i>sob</span><span><i style="background:var(--blue)"></i>nd</span><span><i style="background:var(--green)"></i>pon</span><span><i style="background:var(--yellow)"></i>Gozo</span><span><i style="background:var(--pin-base)"></i>hotel</span></div>
+      </div>
+      <svg class="map" id="map" role="img" viewBox="0 0 1000 891"></svg>
+      <div class="placecard" id="placecard" aria-live="polite">
+        <div class="tag muted">Wskazówka</div>
+        <h3>Dotknij punktu na mapie</h3>
+        <p class="muted">Albo wybierz miejsce z listy poniżej.</p>
+      </div>
+      <div class="placelist" id="placelist"></div>
+    </div>
+  </div>
+</section>
+
+<section id="sob" class="sec" data-day="2027-01-09" style="--c:var(--red)">
+  <div class="in">
+    <div class="dayhead"><div class="daynum">09</div><div class="eyebrow">Sobota · Twój dzień</div><h2>Przylot i urodziny <span class="badge">Urodziny</span></h2></div>
+    <p class="lead">Lądujemy o zmierzchu. Wieczór należy do Ciebie, choć nie wszystko w nim zależy od Ciebie.</p>
     <ol class="tl">
-      <li class="stop"><time>14:00</time><div class="b">
-        <h3>Katowice, bramka do ciepła</h3>
-        <p>Tylko mały plecak. Odprawa jest już zrobiona.</p>
-      </div></li>
-      <li class="stop"><time>16:50</time><div class="b">
-        <h3>Malta</h3>
-        <p>Pierwszy oddech śródziemnomorskiego powietrza. Do hotelu mamy dwadzieścia minut.</p>
-      </div></li>
-      <li class="stop"><time>18:00</time><div class="b">
-        <h3>Hotel nad zatoką</h3>
-        <p>Masz godzinę. Ubierz się ładnie, ale w butach, w których da się chodzić.</p>
-      </div></li>
-      <li class="stop"><time>19:00</time><div class="b">
-        <h3>Spacer brzegiem morza</h3>
-        <p>Po drugiej stronie wody świeci stolica. Dokąd idziemy? Nie pytaj.</p>
-        <div class="chips"><span class="chip walk">pieszo</span></div>
-      </div></li>
-      <li class="stop secret"><time>20:00</time><div class="b">
+      <li class="stop"><time>14:00</time><div class="b"><h3>Katowice, bramka do ciepła</h3><p>Tylko mały plecak, odprawa już zrobiona.</p></div></li>
+      <li class="stop"><time>16:50</time><div class="b"><h3>Malta</h3><p>Pierwszy oddech śródziemnomorskiego powietrza. Do hotelu jest dwadzieścia minut.</p><div class="chips"><a class="chip" href="#mapa" data-place="lotnisko">na mapie</a></div></div></li>
+      <li class="stop"><time>18:00</time><div class="b"><h3>Hotel przy promenadzie</h3><p>Masz godzinę. Ubierz się ładnie, ale w butach, w których da się chodzić.</p><div class="chips"><a class="chip" href="#mapa" data-place="hotel">na mapie</a></div></div></li>
+      <li class="stop"><time>19:00</time><div class="b"><h3>Spacer brzegiem morza</h3><p>Po drugiej stronie wody świeci stolica. Dokąd idziemy? Nie pytaj.</p><div class="chips"><span class="chip walk">pieszo</span></div></div></li>
+      <li class="stop key"><time>20:00</time><div class="b">
         <div class="sealed" id="secret">
+          <svg class="seal" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#B8322A"/><circle cx="50" cy="50" r="39" fill="none" stroke="#E9D9B4" stroke-width="2" stroke-dasharray="3 4"/><g fill="#F3E7CC"><path d="M50 50 L39 20 L50 27 L61 20Z"/><path d="M50 50 L39 20 L50 27 L61 20Z" transform="rotate(90 50 50)"/><path d="M50 50 L39 20 L50 27 L61 20Z" transform="rotate(180 50 50)"/><path d="M50 50 L39 20 L50 27 L61 20Z" transform="rotate(270 50 50)"/></g></svg>
           <h3>Niespodzianka</h3>
           <p>Ta karta jest zapieczętowana. Otworzy się sama w sobotę o 20:00, ani minuty wcześniej.</p>
-          <ul class="clues">
-            <li>będzie widok na wodę</li>
-            <li>będą kolorowe łodzie</li>
-            <li>reszta zostaje tajemnicą</li>
-          </ul>
+          <ul><li>będzie widok na wodę</li><li>będą kolorowe łodzie</li><li>reszta zostaje tajemnicą</li></ul>
           <div class="lock" id="secret-lock">Do otwarcia: –</div>
         </div>
       </div></li>
-      <li class="stop"><time>później</time><div class="b">
-        <h3>Noc jest młoda</h3>
-        <p>Sobota, wyspa i dzielnica, w której nikt nie chodzi wcześnie spać. Zobaczymy, ile masz siły.</p>
-      </div></li>
+      <li class="stop"><time>później</time><div class="b"><h3>Noc jest młoda</h3><p>Sobota, wyspa i dzielnica, w której nikt nie chodzi wcześnie spać. Zobaczymy, ile masz siły.</p></div></li>
     </ol>
-  </section>
+  </div>
+</section>
 
-  <section id="nd" data-day="2027-01-10">
-    <div class="dayhead"><h2>Niedziela 10.01</h2><span class="sub">Ryby, skały i trzy miasta</span></div>
+<section id="nd" class="sec" data-day="2027-01-10" style="--c:var(--blue)">
+  <div class="in">
+    <div class="dayhead"><div class="daynum">10</div><div class="eyebrow">Niedziela</div><h2>Ryby, skały i trzy miasta</h2></div>
     <p class="lead">Jedyny dzień tygodnia, kiedy w porcie odbywa się to, po co tam jedziemy.</p>
     <ol class="tl">
-      <li class="stop"><time>9:30</time><div class="b">
-        <h3>Marsaxlokk</h3>
-        <p>Wioska rybacka i niedzielny targ. W porcie kołyszą się luzzu, niebiesko-żółte łodzie z okiem namalowanym na dziobie, żeby widziały drogę do domu.</p>
-      </div></li>
-      <li class="stop"><time>11:00</time><div class="b">
-        <h3>Basen wykuty przez morze</h3>
-        <p>Trzy kwadranse ścieżką po skałach do St Peter's Pool. Turkusowa woda, białe półki skalne. Kąpiel tylko dla odważnych, woda ma szesnaście stopni.</p>
-        <div class="chips"><span class="chip walk">ok. 45 min pieszo</span></div>
-      </div></li>
-      <li class="stop"><time>13:00</time><div class="b">
-        <h3>Lunch w porcie</h3>
-        <p>Ryba dnia albo ftira, czyli maltańska kanapka, której nie da się zjeść elegancko.</p>
-      </div></li>
-      <li class="stop"><time>15:00</time><div class="b">
-        <h3>Trzy Miasta</h3>
-        <p>Krótki rejs przez Wielki Port do Birgu i Senglei. Wąskie uliczki z kolorowymi drzwiami i ogród Gardjola na samym cyplu, z widokiem, który jest na każdej pocztówce z Malty.</p>
-        <div class="chips"><span class="chip boat">prom przez port</span></div>
-      </div></li>
-      <li class="stop"><time>17:15</time><div class="b">
-        <h3>Zachód słońca nad Vallettą</h3>
-        <p>Ogrody Upper Barrakka, najwyższy taras nad portem. Potem kolacja w stolicy.</p>
-      </div></li>
+      <li class="stop key"><time>9:30</time><div class="b"><h3>Marsaxlokk i targ rybny</h3><p>Wioska rybacka i niedzielny targ. W porcie kołyszą się luzzu, niebiesko-żółte łodzie z okiem na dziobie, żeby widziały drogę do domu.</p><div class="chips"><a class="chip" href="#mapa" data-place="marsaxlokk">na mapie</a><span class="chip">fotobingo 1</span></div></div></li>
+      <li class="stop"><time>11:00</time><div class="b"><h3>Basen wykuty przez morze</h3><p>Trzy kwadranse ścieżką po skałach do St Peter's Pool. Turkusowa woda i białe półki skalne. Kąpiel dla odważnych, woda ma szesnaście stopni.</p><div class="chips"><span class="chip walk">ok. 45 min pieszo</span><a class="chip" href="#mapa" data-place="stpeters">na mapie</a></div></div></li>
+      <li class="stop"><time>13:00</time><div class="b"><h3>Lunch w porcie</h3><p>Ryba dnia albo ftira, czyli maltańska kanapka, której nie da się zjeść elegancko.</p></div></li>
+      <li class="stop"><time>15:00</time><div class="b"><h3>Trzy Miasta</h3><p>Rejs przez Wielki Port do Birgu i Senglei. Uliczki z kolorowymi drzwiami i ogród Gardjola na samym cyplu, z widokiem z każdej pocztówki.</p><div class="chips"><span class="chip boat">prom przez port</span><a class="chip" href="#mapa" data-place="gardjola">na mapie</a></div></div></li>
+      <li class="stop key"><time>17:15</time><div class="b"><h3>Zachód słońca nad Vallettą</h3><p>Ogrody Upper Barrakka, najwyższy taras nad portem. Potem kolacja w stolicy, w uliczkach pełnych zamkniętych drewnianych balkonów.</p><div class="chips"><a class="chip" href="#mapa" data-place="barrakka">na mapie</a></div></div></li>
     </ol>
-  </section>
+  </div>
+</section>
 
-  <section id="pon" data-day="2027-01-11">
-    <div class="dayhead"><h2>Poniedziałek 11.01</h2><span class="sub">Rycerze, cisza i krawędź wyspy</span></div>
+<section id="pon" class="sec" data-day="2027-01-11" style="--c:var(--green)">
+  <div class="in">
+    <div class="dayhead"><div class="daynum">11</div><div class="eyebrow">Poniedziałek</div><h2>Rycerze, cisza i krawędź wyspy</h2></div>
     <p class="lead">Rano złoto, w południe huk armat, wieczorem dwieście pięćdziesiąt metrów nad morzem.</p>
     <ol class="tl">
-      <li class="stop"><time>8:30</time><div class="b">
-        <h3>Do stolicy promem</h3>
-        <p>Valletta wyrasta prosto z wody. Najlepiej oglądać ją właśnie od strony morza.</p>
-        <div class="chips"><span class="chip boat">10 min promem</span></div>
-      </div></li>
-      <li class="stop"><time>9:00</time><div class="b">
-        <h3>Konkatedra św. Jana</h3>
-        <p>Z zewnątrz skromna, w środku cała ze złota. Na podłodze marmurowe nagrobki rycerzy, w oratorium jedyny obraz, który Caravaggio podpisał.</p>
-      </div></li>
-      <li class="stop"><time>12:00</time><div class="b">
-        <h3>Strzał w południe</h3>
-        <p>Armaty nad portem strzelają punktualnie o dwunastej. Lepiej nie stać tuż obok.</p>
-      </div></li>
-      <li class="stop"><time>14:00</time><div class="b">
-        <h3>Mdina, Ciche Miasto</h3>
-        <p>Dawna stolica w murach, w której prawie nie jeżdżą samochody. Przed wejściem obowiązkowe pastizzi, ciepłe ciasto francuskie z ricottą za jedno euro.</p>
-      </div></li>
-      <li class="stop"><time>17:15</time><div class="b">
-        <h3>Klify Dingli</h3>
-        <p>Najwyższe klify wyspy i słońce wpadające do morza. Ostatni zachód tego wyjazdu.</p>
-      </div></li>
+      <li class="stop"><time>8:30</time><div class="b"><h3>Do stolicy promem</h3><p>Valletta wyrasta prosto z wody, najlepiej oglądać ją od strony morza.</p><div class="chips"><span class="chip boat">10 min promem</span></div></div></li>
+      <li class="stop key"><time>9:00</time><div class="b"><h3>Konkatedra św. Jana</h3><p>Z zewnątrz skromna, w środku cała ze złota. Na podłodze marmurowe nagrobki rycerzy, w oratorium jedyny obraz, który Caravaggio podpisał.</p><div class="chips"><a class="chip" href="#mapa" data-place="katedra">na mapie</a></div></div></li>
+      <li class="stop"><time>12:00</time><div class="b"><h3>Strzał w południe</h3><p>Armaty nad portem strzelają punktualnie o dwunastej. Telefon w zwolnione tempo.</p><div class="chips"><span class="chip">fotobingo 6</span></div></div></li>
+      <li class="stop key"><time>14:00</time><div class="b"><h3>Mdina, Ciche Miasto</h3><p>Dawna stolica w murach, w której prawie nie jeżdżą samochody. Brama z „Gry o Tron”, słynne niebieskie drzwi i kawiarnia na murach, gdzie kawałek ciasta urodzinowego ma najlepszy widok na wyspie.</p><div class="chips"><a class="chip" href="#mapa" data-place="mdina">na mapie</a><span class="chip">fotobingo 7 i 8</span></div></div></li>
+      <li class="stop key"><time>17:15</time><div class="b"><h3>Klify Dingli</h3><p>Najwyższe klify wyspy i słońce wpadające do morza. Ostatni zachód tego wyjazdu.</p><div class="chips"><a class="chip" href="#mapa" data-place="dingli">na mapie</a></div></div></li>
     </ol>
     <details class="alt">
       <summary>Wersja na wyjątkowo słoneczny dzień</summary>
-      <p>Jeśli pogoda dopisze, zamiast tego może być Gozo, sąsiednia wyspa z twierdzą na wzgórzu i plażą z czerwonym piaskiem. Decyzja zapadnie rano przy śniadaniu.</p>
+      <p>Jeśli pogoda dopisze, zamiast tego może być Gozo: sąsiednia wyspa z twierdzą na wzgórzu, plażą z czerwonego piasku i skałami, gdzie Daenerys brała ślub. Decyzja zapadnie rano przy śniadaniu. Punkty z żółtymi kropkami na mapie.</p>
     </details>
-  </section>
+  </div>
+</section>
 
-  <section id="wt" data-day="2027-01-12">
-    <div class="dayhead"><h2>Wtorek 12.01</h2><span class="sub">Powrót</span></div>
+<section id="wt" class="sec" data-day="2027-01-12" style="--c:var(--sea-soft)">
+  <div class="in">
+    <div class="dayhead"><div class="daynum">12</div><div class="eyebrow">Wtorek</div><h2>Powrót</h2></div>
     <ol class="tl">
-      <li class="stop"><time>7:30</time><div class="b">
-        <h3>Ostatnie spojrzenie na zatokę</h3>
-        <p>Wczesna pobudka, kawa na wynos i na lotnisko.</p>
-      </div></li>
-      <li class="stop"><time>12:10</time><div class="b">
-        <h3>Kraków</h3>
-        <p>Z powrotem w zimie, ale z opalenizną na nosie.</p>
-      </div></li>
+      <li class="stop"><time>7:30</time><div class="b"><h3>Ostatnie spojrzenie na zatokę</h3><p>Wczesna pobudka, kawa na wynos i na lotnisko.</p></div></li>
+      <li class="stop"><time>12:10</time><div class="b"><h3>Kraków</h3><p>Z powrotem w zimie, ale z opalenizną na nosie.</p></div></li>
     </ol>
-  </section>
+  </div>
+</section>
 
-  <div class="block" id="spakuj">
+<section id="bingo" class="sec">
+  <div class="in">
+    <div class="eyebrow muted">Na Insta i TikToka</div>
+    <h2>Fotobingo</h2>
+    <p class="lead">Dziewięć kadrów, które Malta robi najlepiej. Odhacz każdy, kiedy zdjęcie jest w telefonie. <span class="score" id="score">0/9</span></p>
+    <div class="bingo" id="bingogrid">
+      <label style="--c:var(--blue)"><input type="checkbox" id="b1"><span class="n">1</span><span><span class="t">Łódź luzzu z okiem</span><br><span class="w">Marsaxlokk</span></span><span class="stamp">Mam!</span></label>
+      <label style="--c:var(--blue)"><input type="checkbox" id="b2"><span class="n">2</span><span><span class="t">Turkus z góry</span><br><span class="w">St Peter's Pool</span></span><span class="stamp">Mam!</span></label>
+      <label style="--c:var(--blue)"><input type="checkbox" id="b3"><span class="n">3</span><span><span class="t">Panorama z cypla</span><br><span class="w">Gardjola, Senglea</span></span><span class="stamp">Mam!</span></label>
+      <label style="--c:var(--blue)"><input type="checkbox" id="b4"><span class="n">4</span><span><span class="t">Zachód nad portem</span><br><span class="w">Upper Barrakka</span></span><span class="stamp">Mam!</span></label>
+      <label style="--c:var(--green)"><input type="checkbox" id="b5"><span class="n">5</span><span><span class="t">Kolorowe balkony</span><br><span class="w">Valletta</span></span><span class="stamp">Mam!</span></label>
+      <label style="--c:var(--green)"><input type="checkbox" id="b6"><span class="n">6</span><span><span class="t">Wystrzał w slow-mo</span><br><span class="w">Saluting Battery</span></span><span class="stamp">Mam!</span></label>
+      <label style="--c:var(--green)"><input type="checkbox" id="b7"><span class="n">7</span><span><span class="t">Niebieskie drzwi</span><br><span class="w">Mdina</span></span><span class="stamp">Mam!</span></label>
+      <label style="--c:var(--green)"><input type="checkbox" id="b8"><span class="n">8</span><span><span class="t">Brama z „Gry o Tron”</span><br><span class="w">Mdina</span></span><span class="stamp">Mam!</span></label>
+      <label style="--c:var(--green)"><input type="checkbox" id="b9"><span class="n">9</span><span><span class="t">Słońce w morzu</span><br><span class="w">Klify Dingli</span></span><span class="stamp">Mam!</span></label>
+    </div>
+    <div class="bingo-tips">
+      <div class="tip" style="--c:var(--blue)"><span class="n">1</span><p><b>Luzzu.</b> Najlepiej z nabrzeża, nisko, tak żeby oko na dziobie patrzyło w obiektyw. W niedzielę rano łodzi jest najwięcej.</p></div>
+      <div class="tip" style="--c:var(--blue)"><span class="n">4</span><p><b>Upper Barrakka.</b> Stań przy łukach na tarasie i złap port w kadrze przez kolumny. Złota godzina zaczyna się ok. 16:30.</p></div>
+      <div class="tip" style="--c:var(--green)"><span class="n">5</span><p><b>Balkony.</b> Zamknięte drewniane balkony to gallariji. Najładniej wyglądają ze środka stromej uliczki, z dołu, kiedy w kadrze jest kilka w różnych kolorach.</p></div>
+      <div class="tip" style="--c:var(--green)"><span class="n">6</span><p><b>Armaty na TikToka.</b> Strzał jest punktualnie o 12:00. Ustaw się przy balustradzie 10 minut wcześniej i nagrywaj w zwolnionym tempie, z dźwiękiem.</p></div>
+      <div class="tip" style="--c:var(--green)"><span class="n">7</span><p><b>Niebieskie drzwi.</b> Jedno z najczęściej fotografowanych miejsc na Malcie: pastelowe drzwi w oplocie bugenwilli. W Google Maps wystarczy wpisać „Blue Door Mdina”.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="smaki" class="sec">
+  <div class="in">
+    <div class="eyebrow muted">Do spróbowania</div>
+    <h2>Smaki Malty</h2>
+    <div class="food">
+      <div class="card"><b>Pastizzi</b><p>Ciepłe ciasto francuskie z ricottą albo groszkiem. Ok. 1 € za sztukę, je się z ręki.</p></div>
+      <div class="card"><b>Kinnie</b><p>Maltańska oranżada z gorzkich pomarańczy i ziół. Smakuje jak nic innego.</p></div>
+      <div class="card"><b>Ftira</b><p>Okrągły chleb z tuńczykiem, kaparami, oliwkami i pomidorami. Idealny lunch.</p></div>
+      <div class="card"><b>Imqaret</b><p>Smażone ciastka z daktylami, najlepiej prosto z ulicznego straganu.</p></div>
+      <div class="card"><b>Cisk</b><p>Lokalne jasne piwo. Na wieczór nad wodą.</p></div>
+      <div class="card"><b>Fenek</b><p>Królik duszony w winie i czosnku, narodowe danie Malty.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="ciekawostki" class="sec">
+  <div class="in">
+    <div class="eyebrow muted">Żeby błysnąć przy kolacji</div>
+    <h2>Sześć rzeczy o Malcie</h2>
+    <ol class="facts-list">
+      <li>Na Malcie jest ok. 360 kościołów, prawie jeden na każdy dzień roku.</li>
+      <li>Maltański to jedyny język semicki w Unii Europejskiej i jedyny pisany alfabetem łacińskim. „Grazzi” przyszło z włoskiego, „saħħa” z arabskiego.</li>
+      <li>Brama Mdiny zagrała Królewską Przystań w pierwszym sezonie „Gry o Tron”.</li>
+      <li>Oko na dziobie łodzi luzzu to oko Ozyrysa, które ma chronić rybaków. Ta tradycja podobno sięga Fenicjan.</li>
+      <li>Vallettę zbudowali rycerze joannici po Wielkim Oblężeniu w 1565 roku. Całe miasto jest na liście UNESCO.</li>
+      <li>Jeździ się tu lewą stroną, a gniazdka są brytyjskie. Malta była kolonią brytyjską do 1964 roku.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="spakuj" class="sec">
+  <div class="in">
+    <div class="eyebrow muted">Mały plecak, więc z głową</div>
     <h2>Co spakować</h2>
     <ul class="check" id="checklist">
       <li><label><input type="checkbox" id="w-id"><span>Dowód osobisty</span></label></li>
@@ -269,34 +404,58 @@ footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--line);color:v
       <li><label><input type="checkbox" id="w-jacket"><span>Lekka kurtka<small>w dzień ok. 16°C, wieczorem chłodniej i wietrznie</small></span></label></li>
       <li><label><input type="checkbox" id="w-sun"><span>Okulary przeciwsłoneczne</span></label></li>
       <li><label><input type="checkbox" id="w-swim"><span>Strój kąpielowy<small>tylko jeśli odwaga pozwoli</small></span></label></li>
+      <li><label><input type="checkbox" id="w-power"><span>Naładowany powerbank<small>na zdjęcia do fotobingo</small></span></label></li>
     </ul>
   </div>
+</section>
 
-  <div class="block">
-    <h2>Trochę maltańskiego</h2>
+<section id="slowka" class="sec">
+  <div class="in">
+    <div class="eyebrow muted">Trochę maltańskiego</div>
+    <h2>Słówka na wyjazd</h2>
     <div class="words">
       <div class="word big"><b>Għeluq sninek it-tajjeb!</b><span>Wszystkiego najlepszego z okazji urodzin</span></div>
       <div class="word"><b>Bonġu</b><span>Dzień dobry</span></div>
       <div class="word"><b>Grazzi</b><span>Dziękuję</span></div>
       <div class="word"><b>Saħħa!</b><span>Na zdrowie</span></div>
+      <div class="word"><b>Iva / Le</b><span>Tak / Nie</span></div>
     </div>
   </div>
+</section>
 
-  <footer>Nie zdradzaj nikomu, co jest w zapieczętowanej karcie. I tak nie wiesz.</footer>
-</div>
+<footer>
+  <div class="tiles thin" aria-hidden="true"></div>
+  <div class="in"><span>Nie zdradzaj nikomu, co jest w zapieczętowanej karcie. I tak nie wiesz.</span></div>
+</footer>
 
 <script>
+window.PLACES = [
+  {id:"lotnisko", n:"1", short:"Lotnisko", name:"Lotnisko Malta", day:"sob", zone:"main", lon:14.4775, lat:35.8575, text:"Tu lądujemy w sobotę o 16:50 i stąd odlatujemy we wtorek rano.", q:"Malta International Airport"},
+  {id:"hotel", n:"2", short:"Hotel", name:"Nasz hotel w Gżirze", day:"base", zone:"port", lon:14.4950, lat:35.9038, text:"Hotel przy promenadzie, kilka kroków od morza. Stąd do Valletty płynie się promem dziesięć minut.", q:"Gzira Malta"},
+  {id:"tajemnica", n:"?", short:"Sobota, 20:00", name:"Sobota, 20:00", tag:"Tajemnica", day:"sob", zone:"main", lon:14.47, lat:36.035, text:"Tego miejsca nie ma na mapie. Jeszcze."},
+  {id:"marsaxlokk", n:"3", short:"Marsaxlokk", name:"Marsaxlokk", day:"nd", zone:"main", lon:14.5440, lat:35.8420, text:"Wioska rybacka z niedzielnym targiem i setkami kolorowych łodzi luzzu w porcie.", q:"Marsaxlokk"},
+  {id:"stpeters", n:"4", short:"St Peter's Pool", name:"St Peter's Pool", day:"nd", zone:"main", lon:14.5625, lat:35.8330, text:"Naturalny basen w skałach z turkusową wodą. Białe półki skalne, z których odważni skaczą do morza.", q:"St Peter's Pool Malta"},
+  {id:"birgu", n:"5", short:"Birgu", name:"Birgu, jedno z Trzech Miast", day:"nd", zone:"port", lon:14.5225, lat:35.8873, text:"Najstarsze z Trzech Miast, starsze od Valletty. Wąskie uliczki, kolorowe drzwi i jachty w marinie.", q:"Birgu Malta"},
+  {id:"gardjola", n:"6", short:"Gardjola", name:"Ogród Gardjola, Senglea", day:"nd", zone:"port", lon:14.5160, lat:35.8893, text:"Mały ogród na końcu cypla z wieżyczką, na której wyrzeźbiono oko i ucho. Widok na cały Wielki Port i Vallettę.", q:"Gardjola Gardens Senglea"},
+  {id:"barrakka", n:"7", short:"Upper Barrakka", name:"Upper Barrakka Gardens", day:"nd", zone:"port", lon:14.5125, lat:35.8950, text:"Taras z arkadami nad Wielkim Portem. W niedzielę zachód słońca, w poniedziałek wystrzał armat w samo południe.", q:"Upper Barrakka Gardens"},
+  {id:"katedra", n:"8", short:"Konkatedra", name:"Konkatedra św. Jana", day:"pon", zone:"port", lon:14.5126, lat:35.8977, text:"Najbogatsze wnętrze na Malcie: złoto, marmurowe nagrobki rycerzy i dwa obrazy Caravaggia.", q:"St John's Co-Cathedral Valletta"},
+  {id:"mdina", n:"9", short:"Mdina", name:"Mdina, Ciche Miasto", day:"pon", zone:"main", lon:14.4033, lat:35.8858, text:"Średniowieczne miasto w murach. Brama z „Gry o Tron”, niebieskie drzwi i ciasto z widokiem na pół wyspy.", q:"Mdina Gate"},
+  {id:"dingli", n:"10", short:"Klify Dingli", name:"Klify Dingli", day:"pon", zone:"main", lon:14.3830, lat:35.8560, text:"Najwyższe klify Malty, ok. 250 m nad morzem. Miejsce na ostatni zachód słońca.", q:"Dingli Cliffs"},
+  {id:"cittadella", n:"11", short:"Cittadella", name:"Cittadella, Gozo", day:"gozo", zone:"main", lon:14.2395, lat:36.0465, text:"Twierdza na wzgórzu w samym środku Gozo. Z murów widać całą wyspę.", q:"Cittadella Victoria Gozo"},
+  {id:"ramla", n:"12", short:"Ramla Bay", name:"Ramla Bay, Gozo", day:"gozo", zone:"main", lon:14.2840, lat:36.0620, text:"Plaża z rudoczerwonym piaskiem, w zimie prawie pusta.", q:"Ramla Bay Gozo"},
+  {id:"dwejra", n:"13", short:"Dwejra", name:"Dwejra, Gozo", day:"gozo", zone:"main", lon:14.1900, lat:36.0480, text:"Skały, przy których stał słynny łuk Azure Window. Kręcono tu ślub Daenerys z „Gry o Tron”.", q:"Dwejra Bay Gozo"}
+];
+
 (function(){
-  // Czas na Malcie i w Polsce w styczniu to ten sam CET (UTC+1).
   var DEPART = new Date("2027-01-09T14:00:00+01:00").getTime();
   var REVEAL = new Date("2027-01-09T20:00:00+01:00").getTime();
-  var dEl=document.getElementById("cd-d"), hEl=document.getElementById("cd-h"), mEl=document.getElementById("cd-m");
-  var secret=document.getElementById("secret"), lock=document.getElementById("secret-lock");
-
   function parts(ms){ms=Math.max(0,ms);var m=Math.floor(ms/60000);return {d:Math.floor(m/1440),h:Math.floor(m%1440/60),m:m%60}}
+  var secret=document.getElementById("secret"), lock=document.getElementById("secret-lock");
   function tick(){
     var now=Date.now(), p=parts(DEPART-now);
-    dEl.textContent=p.d; hEl.textContent=p.h; mEl.textContent=p.m;
+    document.getElementById("cd-d").textContent=p.d;
+    document.getElementById("cd-h").textContent=p.h;
+    document.getElementById("cd-m").textContent=p.m;
     if(now>=REVEAL){
       if(!secret.classList.contains("open")){
         secret.classList.add("open");
@@ -309,19 +468,111 @@ footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--line);color:v
   }
   tick(); setInterval(tick,30000);
 
-  // Podświetl dzisiejszy dzień podczas wyjazdu
   var t=new Date(), iso=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");
-  document.querySelectorAll('nav.days a[data-day="'+iso+'"]').forEach(function(a){a.classList.add("today")});
-  var head=document.querySelector('section[data-day="'+iso+'"] .dayhead');
+  document.querySelectorAll('nav.bar a[data-day="'+iso+'"]').forEach(function(a){a.classList.add("today")});
+  var head=document.querySelector('section[data-day="'+iso+'"] h2');
   if(head){var b=document.createElement("span");b.className="badge now";b.textContent="Dziś";head.appendChild(b)}
 
-  // Odhaczone rzeczy zapamiętuje ten telefon
-  var KEY="wiktoria-malta-pack", saved={};
-  try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){}
-  document.querySelectorAll("#checklist input").forEach(function(box){
-    if(saved[box.id]) box.checked=true;
-    box.addEventListener("change",function(){saved[box.id]=box.checked;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}});
+  function persist(sel, key, after){
+    var saved={}; try{saved=JSON.parse(localStorage.getItem(key)||"{}")||{}}catch(e){}
+    document.querySelectorAll(sel).forEach(function(box){
+      if(saved[box.id]) box.checked=true;
+      box.addEventListener("change",function(){saved[box.id]=box.checked;try{localStorage.setItem(key,JSON.stringify(saved))}catch(e){} if(after) after();});
+    });
+    if(after) after();
+  }
+  persist("#checklist input","wiktoria-malta-pack");
+  persist("#bingogrid input","wiktoria-malta-bingo",function(){
+    var n=document.querySelectorAll("#bingogrid input:checked").length;
+    document.getElementById("score").textContent = n===9 ? "9/9, bingo! 🎉" : n+"/9";
   });
+})();
+</script>
+
+<script>window.MAP={"main":{"lon0":14.165,"lat1":36.1,"s":2872.756,"w":1000,"h":891,"paths":["M357.9,369.0L360.5,369.4L359.8,371.7L365.2,377.4L374.0,378.0L380.3,374.6L394.6,374.2L396.4,372.6L395.3,374.2L399.1,374.8L399.7,377.2L398.0,378.7L400.6,380.2L399.6,383.2L402.6,388.8L401.6,394.3L397.4,394.9L397.0,396.9L402.2,400.5L410.9,401.2L408.3,403.0L407.3,401.8L408.0,403.0L402.1,406.9L405.1,408.2L403.7,414.9L406.1,418.0L410.9,417.7L410.8,419.5L408.5,425.9L405.0,425.8L401.6,428.4L403.5,433.0L397.9,437.6L398.9,442.0L397.7,445.9L391.9,447.8L389.2,446.0L382.7,449.7L380.3,453.4L381.9,457.4L380.2,458.0L386.2,463.7L385.6,465.1L388.6,466.4L390.2,463.6L394.4,465.2L396.2,464.0L400.3,468.0L403.1,468.4L405.6,474.6L415.9,476.1L417.5,480.2L414.1,483.0L413.8,485.9L418.7,488.6L417.6,491.8L414.5,494.4L407.3,492.2L404.7,496.1L407.5,499.5L413.1,496.5L415.3,497.7L416.0,499.5L413.8,501.8L416.4,501.6L414.0,507.7L416.7,512.9L415.4,515.4L410.9,516.5L403.6,509.2L398.5,509.2L398.2,511.0L395.0,508.6L391.2,512.6L392.1,516.2L390.0,521.5L390.1,530.2L393.1,534.7L396.8,533.7L397.5,539.2L403.3,541.8L404.7,546.7L403.3,549.9L408.1,551.2L409.6,556.1L408.4,557.5L394.2,558.2L382.3,554.9L379.5,555.7L380.0,559.9L384.6,563.5L387.4,568.9L385.0,572.5L386.0,574.0L380.7,578.4L383.0,585.3L381.2,583.5L381.5,585.6L394.9,598.9L400.7,616.7L398.8,632.6L410.0,644.7L411.4,650.3L417.1,650.8L417.2,653.4L423.3,658.5L440.5,659.6L439.4,663.7L434.3,666.2L439.2,670.1L446.4,671.7L449.0,676.5L451.4,676.8L456.3,681.9L458.9,689.0L474.1,698.3L479.7,707.1L488.1,709.6L497.1,717.3L500.4,722.3L507.6,720.8L510.7,722.0L512.8,725.4L524.0,730.2L528.8,734.7L537.7,738.7L538.5,742.9L536.0,746.1L537.7,751.3L546.3,752.2L551.5,758.1L563.1,759.0L574.3,763.3L583.4,764.7L580.5,764.7L583.6,765.5L580.3,770.4L582.1,771.8L582.5,775.7L585.3,777.2L585.4,780.9L597.6,782.7L600.0,784.2L599.0,785.5L604.3,782.9L608.0,785.1L611.7,783.3L613.9,787.1L614.9,785.9L617.3,787.5L618.3,786.1L620.3,788.4L621.8,786.6L626.2,787.5L629.9,789.8L627.3,790.8L631.0,791.8L629.1,793.7L633.1,793.9L635.4,797.4L635.5,794.9L638.1,796.2L636.4,794.1L642.4,794.8L650.4,800.1L652.3,797.9L654.2,799.2L653.2,800.9L664.8,805.9L668.4,800.6L666.5,805.8L671.4,807.6L675.9,806.1L675.1,803.0L678.1,803.9L678.7,801.3L677.3,800.7L678.7,798.2L682.0,800.1L682.5,798.5L685.2,804.6L692.8,803.7L698.9,805.4L701.9,811.3L706.6,814.8L713.4,818.5L716.5,817.7L721.3,821.6L726.0,821.4L727.4,819.8L731.7,820.9L737.6,818.2L742.9,823.3L765.4,821.7L774.6,824.3L798.6,837.9L802.4,837.3L803.2,840.4L815.2,844.2L831.1,840.8L840.4,842.6L845.6,840.8L845.8,842.8L848.4,842.2L850.0,843.7L857.0,839.1L861.2,840.5L865.7,836.0L870.2,834.3L869.1,828.7L872.0,832.7L879.1,829.3L877.9,827.2L894.6,810.3L879.1,823.6L877.4,820.2L887.0,811.0L888.2,802.9L887.4,808.2L875.0,795.2L869.3,800.7L881.0,813.2L876.7,816.0L856.9,799.4L852.2,805.1L850.3,804.7L847.5,794.4L848.6,788.3L851.3,789.2L856.6,786.3L857.4,784.0L853.9,776.3L854.5,774.3L853.8,776.1L850.0,777.0L848.6,775.3L851.1,772.1L850.8,768.9L858.5,770.1L868.1,767.0L873.9,775.1L879.4,777.3L881.2,775.7L883.0,777.7L887.6,768.6L883.8,764.7L887.6,758.7L885.5,759.4L882.9,756.9L883.6,754.2L881.1,750.7L885.2,743.6L891.3,748.2L889.5,749.2L886.2,747.8L894.5,751.1L897.5,754.6L900.4,761.2L897.7,762.5L900.8,762.1L906.4,770.3L908.3,769.9L906.3,771.3L906.8,777.8L911.3,781.3L911.8,784.1L909.4,790.6L910.4,794.0L914.0,796.0L916.5,807.2L924.0,805.0L921.2,800.8L923.8,800.2L924.1,797.3L918.9,795.0L917.4,791.9L921.7,793.5L924.8,792.2L927.8,782.5L925.8,781.2L928.7,778.9L924.0,776.6L922.0,772.5L924.2,772.4L925.5,768.7L923.1,767.0L926.3,767.4L927.9,761.4L921.5,761.6L918.1,758.9L917.8,753.4L920.0,750.8L923.8,750.6L929.8,755.2L929.4,751.8L925.1,750.3L922.0,744.1L927.3,739.1L936.9,742.3L941.3,749.0L948.2,744.6L945.6,742.0L946.6,740.6L943.0,739.3L943.8,738.3L938.9,738.6L941.0,735.8L939.1,736.1L935.9,732.2L940.5,722.5L947.0,718.9L942.4,717.4L938.9,718.8L939.5,717.1L930.4,718.6L926.2,713.1L927.8,712.6L926.4,712.6L926.2,710.5L927.4,710.7L925.8,710.3L926.1,707.8L928.7,704.5L936.2,704.1L939.1,698.0L942.1,696.7L945.0,698.1L945.2,695.0L949.3,689.8L953.8,687.0L956.5,687.3L957.0,685.6L951.0,683.9L949.4,680.0L944.1,676.2L937.9,674.5L933.7,678.8L926.9,678.4L924.1,680.5L922.6,679.2L926.5,673.7L931.0,675.4L938.1,669.8L941.6,670.9L954.2,668.8L953.9,667.7L946.4,661.6L944.3,653.5L932.5,643.4L931.3,639.8L928.4,639.9L929.4,637.5L928.0,635.7L915.3,627.6L912.0,628.7L912.4,626.9L909.1,624.3L908.5,619.4L901.1,617.3L901.6,615.4L897.6,608.5L888.2,606.0L877.5,593.9L870.6,590.6L868.4,587.8L866.4,587.7L862.1,591.6L861.4,588.3L856.0,586.5L856.5,585.1L851.0,585.3L850.2,582.0L846.4,581.9L845.8,580.2L843.0,582.4L837.9,577.7L834.4,577.9L833.6,579.3L839.5,584.4L838.3,585.4L843.7,592.3L843.3,594.0L838.8,594.0L836.3,591.1L831.8,596.3L842.4,606.8L839.8,610.2L837.6,606.6L828.3,603.2L822.9,595.4L820.1,594.4L817.8,596.3L823.6,601.6L825.0,600.4L824.7,605.7L828.6,616.1L825.7,628.1L825.6,614.8L818.5,604.2L811.9,600.3L811.6,605.4L817.2,614.0L817.6,617.4L820.0,619.1L818.5,619.0L820.7,623.3L820.1,627.2L818.2,629.4L815.4,629.8L815.6,623.5L810.2,613.4L808.3,614.5L806.5,613.3L796.4,618.7L794.9,616.0L793.2,616.8L791.4,622.4L788.6,622.4L785.8,625.2L787.5,634.5L781.7,636.0L780.7,637.9L779.6,637.3L780.8,634.8L774.7,631.4L772.7,634.9L771.1,634.9L769.7,632.3L774.5,628.6L778.4,628.3L781.6,630.9L782.7,629.8L778.1,620.9L773.8,620.6L774.1,617.4L779.6,618.6L781.7,616.6L783.4,618.3L792.2,609.4L795.1,609.1L797.7,603.3L801.4,600.3L797.0,607.3L801.7,600.9L802.7,596.6L809.6,591.9L812.5,586.2L822.0,582.8L823.7,571.7L827.1,566.7L824.2,564.5L819.8,564.5L814.7,570.1L811.9,567.1L808.8,567.6L802.2,573.9L798.7,573.0L787.1,580.8L789.5,580.6L783.3,584.7L780.3,589.5L774.6,590.9L773.2,595.0L772.8,584.6L764.0,585.9L758.0,588.8L757.2,585.1L768.1,581.2L777.1,581.8L779.2,584.1L780.5,574.6L771.8,570.7L768.8,565.9L769.6,561.8L777.6,553.0L791.0,549.5L807.5,559.4L812.6,558.0L814.4,554.2L806.4,550.8L807.5,549.6L804.7,548.9L805.5,546.8L802.6,542.7L795.6,540.9L795.6,535.3L798.1,534.6L795.3,532.7L795.3,530.5L781.7,525.2L776.5,520.3L773.9,524.3L773.5,530.7L767.4,530.1L765.8,533.3L764.3,532.8L764.7,525.5L756.0,519.4L759.0,518.0L762.7,521.0L767.5,518.7L767.1,512.5L767.0,516.1L761.7,513.7L763.0,512.4L765.4,513.6L767.1,510.3L768.9,513.6L768.3,507.2L762.2,505.8L768.6,499.0L768.6,497.0L765.7,497.4L764.7,499.9L759.7,498.2L755.1,499.2L752.7,501.6L750.5,499.0L761.5,493.1L762.2,491.0L758.3,486.6L754.0,487.2L750.6,483.6L745.6,483.8L741.2,478.5L735.1,477.4L736.2,470.3L731.7,468.2L726.8,468.2L723.7,465.5L714.6,467.0L711.6,470.9L684.5,465.4L684.6,459.4L682.5,458.5L681.4,454.8L677.7,459.5L674.9,459.1L673.7,455.6L676.3,447.7L674.0,439.0L669.2,438.1L666.9,439.9L668.1,446.6L665.0,450.5L662.8,450.4L660.3,441.5L653.5,436.4L656.2,432.2L651.5,429.7L648.9,425.3L642.0,425.5L633.8,419.0L623.2,417.2L621.6,423.1L612.5,434.3L605.7,434.4L606.3,435.5L603.1,433.5L595.4,446.2L604.3,429.0L603.1,418.2L603.8,414.4L608.1,410.2L607.2,404.0L609.5,402.7L615.1,404.0L616.7,402.3L612.3,399.6L610.9,401.9L604.4,402.3L588.0,410.3L586.1,418.7L581.2,420.7L579.1,424.6L574.6,422.0L566.7,423.7L566.3,430.4L563.0,431.6L561.6,430.5L559.1,433.2L560.9,433.5L558.6,434.3L555.4,431.0L551.0,432.9L546.0,432.7L546.0,428.9L541.5,430.4L541.3,432.6L537.4,434.5L526.9,437.5L526.2,439.2L522.3,438.5L524.8,439.4L522.8,442.5L517.3,442.3L511.5,445.0L507.8,441.7L507.4,439.0L514.7,431.1L521.0,427.5L522.5,423.5L519.6,425.2L519.4,423.9L525.0,418.3L526.8,413.8L525.6,409.4L523.0,408.7L523.0,405.4L527.3,403.8L533.7,407.9L538.2,407.0L539.7,402.7L538.4,403.4L535.6,399.7L541.6,391.5L535.7,384.4L539.8,379.7L536.2,380.6L534.1,378.7L528.0,381.1L523.7,378.3L518.2,380.5L516.0,375.9L512.4,374.3L507.9,379.1L504.5,379.7L499.1,374.4L498.5,369.2L471.3,379.8L463.9,381.7L445.7,382.4L443.3,384.6L437.3,383.0L430.2,370.2L430.1,363.7L436.4,359.6L437.5,357.1L439.9,357.7L443.6,355.8L446.8,353.3L445.4,351.2L449.0,351.2L462.4,340.3L464.1,333.5L473.7,329.3L479.3,330.4L490.8,323.5L491.3,319.3L482.8,312.0L481.1,307.9L482.0,306.9L477.4,298.8L471.1,292.2L469.2,293.0L469.9,298.4L461.8,295.1L457.6,297.9L458.5,304.0L465.9,307.6L465.1,310.4L462.5,312.1L458.6,310.0L454.8,310.5L453.0,311.8L452.3,316.5L447.5,318.3L444.4,317.7L442.8,312.0L438.2,310.6L436.2,311.8L434.5,324.6L433.0,325.5L426.3,321.9L426.9,320.7L420.4,321.0L423.0,326.5L421.0,327.9L418.4,325.3L416.8,325.9L417.6,323.6L414.9,325.3L408.1,324.6L402.5,327.8L397.6,323.6L386.1,323.5L384.7,324.8L383.0,324.1L383.5,320.9L381.8,319.3L383.7,317.4L381.5,319.1L380.4,317.5L382.4,314.1L378.8,318.0L379.3,321.1L376.8,324.5L389.0,328.4L393.2,331.7L393.4,333.8L388.8,339.2L384.3,337.1L380.0,342.5L379.0,346.5L374.9,350.2L370.1,349.0L366.9,351.5L364.4,355.7L364.1,362.0L357.9,369.0Z","M42.9,88.0L46.6,95.6L45.3,101.7L51.8,104.3L56.1,103.5L61.9,111.5L60.3,117.3L63.1,123.9L59.6,129.2L56.2,130.0L53.6,136.4L58.9,144.8L54.0,149.2L62.9,148.7L65.9,154.4L64.3,157.0L56.9,156.7L57.6,172.3L49.0,181.5L49.2,183.8L56.0,189.1L67.2,192.6L86.5,188.3L94.7,191.9L103.2,192.3L102.7,194.6L106.7,199.1L111.3,198.8L113.8,203.1L120.8,199.4L122.0,201.5L115.9,204.8L118.7,209.1L114.7,206.4L109.7,207.7L118.1,219.1L125.3,219.5L125.7,222.1L123.3,223.9L125.3,227.3L128.8,226.1L132.9,229.0L146.5,224.7L157.5,227.2L157.8,230.1L167.7,232.5L180.8,231.6L200.3,234.5L206.1,237.5L206.4,245.0L210.9,248.0L218.5,246.3L222.2,252.7L225.6,254.4L229.8,248.6L250.5,239.8L246.1,237.9L250.0,236.6L247.6,228.7L251.9,237.6L266.2,241.8L267.8,235.8L280.4,236.9L291.2,229.8L293.6,232.4L290.3,234.5L293.6,234.8L295.4,230.7L306.7,226.8L318.8,215.8L310.8,219.3L311.7,215.3L308.6,219.0L306.7,214.4L311.3,210.6L318.3,209.1L318.4,212.9L319.7,209.2L326.2,208.8L326.5,211.3L331.2,212.1L345.4,210.3L351.5,211.4L349.7,212.4L351.1,213.1L352.2,211.3L361.7,213.3L364.0,212.0L362.2,210.8L365.6,210.5L365.9,206.9L378.4,206.5L379.0,203.8L381.7,204.7L382.5,202.1L386.9,199.9L394.0,200.2L392.1,197.1L394.8,197.9L398.5,194.1L397.2,185.6L391.3,176.3L366.7,152.5L362.7,144.6L357.0,143.1L352.2,146.6L346.8,142.7L347.9,140.3L341.5,135.4L342.7,133.5L341.2,131.5L341.6,122.8L335.9,117.0L328.8,117.8L316.5,123.8L314.1,122.8L310.9,117.0L299.3,109.8L297.1,102.9L292.8,98.8L287.6,99.7L281.7,109.1L271.8,110.2L265.9,106.9L262.3,101.1L253.4,99.5L250.1,96.7L247.2,87.2L238.0,77.0L233.2,78.2L229.3,74.1L223.2,76.8L221.1,82.1L216.9,81.7L216.5,69.4L210.0,66.3L202.9,68.0L199.8,62.0L202.1,57.3L193.8,57.7L194.8,61.3L193.2,62.0L191.1,57.0L189.7,58.5L173.2,54.9L166.0,51.3L163.1,54.4L154.0,51.3L147.6,61.0L149.4,56.0L142.7,55.9L134.6,52.3L132.8,58.0L125.6,58.7L120.3,56.1L112.4,57.6L110.8,61.8L111.5,58.0L88.2,62.4L84.7,68.9L77.3,74.3L72.9,72.5L64.4,75.2L47.8,73.0L45.5,74.8L42.9,88.0Z","M366.1,237.4L370.7,240.8L369.1,244.5L371.1,252.2L377.1,257.1L375.6,257.6L376.9,259.4L379.8,256.2L381.3,258.0L380.0,259.5L383.4,260.6L380.8,267.8L377.0,269.1L375.4,273.8L370.9,276.4L386.3,274.1L390.2,275.5L395.9,273.5L395.7,271.7L401.9,273.5L419.5,268.2L423.8,269.5L426.9,268.5L432.1,258.7L420.8,244.3L417.2,242.1L412.6,242.7L407.7,238.7L408.4,233.1L404.0,231.7L404.3,229.7L400.8,230.6L403.6,233.4L401.0,240.4L398.5,240.0L397.9,235.0L389.0,230.8L386.7,231.1L387.4,233.7L382.6,240.8L381.0,239.4L381.1,231.3L378.2,233.6L379.9,230.7L373.9,236.9L369.4,233.3L366.1,237.4Z"]},"port":{"lon0":14.474,"lat1":35.929,"s":19301.332,"w":1000,"h":965,"paths":["M-30.0,-30.0L-30.0,995.0L1030.0,995.0L866.0,995.0L1030.0,995.0L1030.0,671.4L1021.5,667.9L1022.7,663.6L1008.1,654.3L1008.3,650.1L1006.6,648.5L999.7,649.8L996.4,652.9L994.2,652.7L994.4,648.2L992.9,648.0L977.7,667.0L973.6,663.6L964.0,674.2L960.7,671.4L961.3,666.9L957.4,655.9L959.6,651.9L955.1,649.1L949.7,649.0L948.9,651.9L943.1,642.4L938.3,640.8L931.7,639.2L931.2,643.2L923.3,640.2L927.1,634.5L926.3,630.5L916.9,629.6L914.7,635.6L909.7,634.6L906.0,636.8L907.0,628.9L891.4,630.3L889.7,631.8L887.9,629.0L890.6,618.1L889.0,615.7L885.6,615.6L884.4,609.9L874.7,606.5L858.9,609.0L861.0,606.5L859.7,603.5L861.7,600.0L854.5,597.5L839.8,609.7L841.0,611.6L839.1,613.2L836.0,612.7L834.6,610.3L835.9,604.2L828.0,601.0L827.2,596.0L820.9,591.1L819.0,592.7L811.6,585.7L801.8,581.1L795.3,582.0L786.0,580.0L782.0,582.9L777.7,582.0L774.2,584.4L772.1,588.2L772.4,592.0L777.5,599.3L793.4,607.6L792.7,609.6L797.0,620.0L802.1,620.2L812.1,625.7L812.6,626.9L804.4,632.7L806.0,634.3L813.0,633.6L814.9,636.3L812.3,640.6L814.6,643.4L813.6,646.3L819.8,655.0L823.8,655.7L828.5,660.7L831.6,666.8L827.8,668.2L840.2,679.3L838.0,690.4L831.1,695.2L810.6,687.2L807.3,690.3L797.5,673.8L791.0,670.9L787.4,673.3L774.8,690.2L764.4,697.6L760.5,705.9L763.5,711.9L776.1,716.9L775.5,722.1L777.6,729.5L792.6,747.3L801.8,750.8L818.3,767.4L832.0,776.6L814.3,799.1L812.2,795.2L809.7,796.3L811.0,793.8L807.6,791.7L812.8,787.4L804.4,783.0L799.8,775.0L786.4,772.3L789.6,771.4L785.0,772.1L763.7,767.8L746.1,755.4L749.8,754.7L743.4,755.1L737.2,752.1L725.9,737.8L717.4,733.4L714.9,730.1L710.2,716.3L703.6,712.5L706.8,707.3L701.1,699.6L681.8,692.8L669.6,698.9L668.5,700.0L671.0,701.9L667.8,701.1L666.5,706.0L666.2,707.9L681.2,717.3L682.3,718.7L680.7,720.8L677.4,716.1L674.2,716.5L680.1,723.6L698.5,737.8L700.2,735.7L705.2,741.7L707.3,733.1L712.5,729.0L714.7,733.1L706.9,743.9L715.6,768.2L712.7,769.3L714.4,774.1L717.4,773.0L732.6,815.3L739.1,838.8L736.0,841.0L736.9,844.4L732.8,857.1L730.5,856.6L728.2,869.5L726.1,869.4L725.7,873.2L724.3,873.1L724.0,876.1L727.2,876.4L724.9,890.2L722.7,891.4L719.6,919.2L717.0,919.1L718.7,890.8L716.8,889.8L716.3,864.1L721.5,841.9L718.8,830.3L682.8,785.2L678.7,775.6L680.8,773.8L671.0,759.0L660.9,751.9L642.4,744.6L626.8,732.5L620.1,737.3L619.0,740.0L627.2,764.9L624.8,766.9L662.3,824.5L658.5,827.5L655.3,826.6L664.8,847.8L681.2,858.7L678.8,862.3L671.0,858.6L676.2,867.7L679.7,883.3L685.8,887.3L681.8,892.4L681.8,913.4L669.1,928.1L662.0,928.7L658.9,925.5L656.5,926.9L655.4,931.8L650.3,930.7L651.1,909.6L653.0,902.9L651.6,888.3L615.4,820.8L613.1,820.3L612.2,822.8L602.5,828.1L593.3,825.5L590.3,819.9L522.7,856.6L512.8,838.3L501.4,843.6L504.4,849.4L503.4,861.2L499.0,867.6L495.8,864.8L494.8,866.8L498.1,868.9L495.8,872.1L492.6,870.1L493.4,876.0L489.1,881.3L481.3,888.1L474.5,881.1L470.3,881.5L451.7,899.7L450.7,909.0L464.6,959.9L462.5,960.6L462.9,962.7L423.9,972.9L417.1,985.3L409.7,981.1L418.1,964.4L377.0,941.6L363.7,965.5L358.6,969.0L352.7,965.5L352.9,963.3L357.0,960.2L352.6,954.1L349.7,956.2L343.3,947.9L349.4,943.0L347.8,940.9L353.7,935.4L375.4,922.8L385.8,919.8L402.0,920.6L421.6,934.1L423.5,938.2L428.3,936.2L430.4,930.7L430.3,925.1L415.0,900.8L417.3,899.2L416.0,897.2L413.4,898.7L400.1,871.3L394.6,868.9L391.9,874.6L371.2,869.0L370.6,857.2L372.9,847.4L409.5,855.8L406.9,851.1L419.6,846.9L424.0,842.2L435.0,853.3L494.8,793.6L499.3,798.4L501.9,798.2L501.4,792.9L513.9,791.6L519.9,778.8L522.7,780.2L523.7,778.1L521.0,769.8L531.3,752.6L556.2,732.6L556.4,735.9L546.9,743.5L527.8,769.3L524.6,775.5L526.8,779.9L558.4,736.7L565.2,707.9L568.2,705.8L569.8,707.8L597.2,687.9L595.8,685.5L601.4,683.4L610.4,675.4L611.6,676.2L618.1,664.7L620.5,664.1L623.5,652.0L630.9,638.0L638.5,632.5L654.6,625.4L674.2,620.8L673.6,618.8L681.6,618.7L684.4,616.7L694.4,615.2L693.5,612.0L696.3,610.4L694.6,600.7L698.3,588.3L695.5,585.9L697.3,576.0L700.7,567.2L702.3,568.1L704.0,566.4L709.3,553.3L705.9,549.3L708.9,548.6L710.4,545.6L706.0,540.4L708.6,540.8L710.4,531.0L717.5,524.7L717.7,520.6L719.4,519.5L714.9,517.4L715.9,516.0L722.6,516.4L728.9,507.0L728.5,503.1L722.0,496.4L709.3,492.0L689.9,490.7L679.9,492.2L670.3,499.2L664.1,520.0L657.0,526.1L646.0,530.0L632.8,521.9L626.6,509.5L605.7,513.2L599.3,516.6L577.7,540.3L572.7,537.4L564.9,544.7L562.6,549.7L566.9,551.6L562.2,550.8L561.9,555.5L555.2,556.3L546.0,551.0L538.5,549.3L520.9,567.2L494.2,577.2L487.8,587.0L482.0,588.2L460.3,601.5L462.9,605.4L461.1,602.0L470.3,596.3L476.6,600.3L469.2,609.1L465.7,606.8L468.2,609.3L467.1,610.5L461.4,613.5L459.3,612.1L455.0,616.5L446.0,619.8L447.8,622.4L445.8,623.7L444.0,621.1L434.7,627.8L429.6,640.6L414.6,660.4L403.0,664.8L382.8,669.1L381.8,666.5L376.2,669.3L374.9,678.2L369.6,687.5L368.8,694.7L366.9,697.0L359.4,694.3L368.6,635.3L368.2,631.4L364.4,627.2L344.4,626.1L334.5,629.0L322.2,636.2L314.6,636.6L314.7,638.4L310.0,635.3L305.2,636.1L292.8,641.4L293.4,642.9L290.6,645.6L270.4,656.7L264.9,655.2L257.8,634.0L259.6,630.6L296.3,620.8L293.9,620.0L308.5,612.9L309.7,615.2L332.7,604.7L341.1,603.7L393.1,608.7L404.4,613.1L404.2,623.5L407.2,624.0L407.1,615.8L411.2,606.6L417.7,572.2L420.2,569.2L415.8,560.0L411.8,555.4L402.7,549.9L371.3,543.0L357.2,534.0L344.9,521.0L341.4,514.0L339.3,501.8L337.5,501.9L338.0,486.9L342.7,474.2L361.5,457.2L365.0,448.8L377.5,433.0L385.9,429.7L391.6,424.1L396.5,415.1L453.5,396.1L472.4,391.2L486.6,391.7L491.3,394.5L494.9,399.6L507.7,404.7L531.2,426.0L545.4,430.2L546.6,435.1L557.0,437.8L561.9,436.3L575.7,444.1L579.4,447.5L580.4,451.3L583.0,451.0L582.7,452.8L590.2,455.9L594.3,452.1L592.2,457.0L597.4,457.8L610.3,455.5L611.4,453.6L607.8,452.3L615.2,448.2L614.4,454.0L624.9,447.6L631.8,448.3L629.9,446.4L638.1,442.2L640.1,438.6L639.1,436.0L640.9,435.0L637.2,427.0L637.9,423.9L643.3,424.3L643.9,422.8L635.6,417.1L631.3,417.5L631.2,414.9L623.1,413.2L618.6,408.1L612.7,408.9L602.5,404.4L604.1,402.5L603.3,400.6L594.5,402.2L590.0,400.1L591.1,397.6L596.7,395.2L597.2,392.4L589.1,391.1L587.5,386.3L583.1,388.7L578.7,387.6L578.2,384.6L583.6,373.4L573.1,363.3L572.3,358.3L568.5,355.4L569.3,352.2L564.5,345.7L556.6,343.9L557.5,341.8L538.3,338.8L534.5,341.2L517.5,333.8L516.4,324.2L517.8,319.9L524.2,319.1L524.1,316.8L516.1,317.1L515.8,305.0L518.6,301.0L517.3,295.8L522.1,293.3L530.6,297.7L533.9,291.6L532.3,281.7L527.6,280.8L527.5,278.6L515.6,278.3L513.3,270.4L516.7,266.1L515.0,264.0L505.0,262.9L503.0,260.7L486.3,256.7L480.6,257.8L479.6,255.4L481.4,253.4L471.6,251.1L483.1,246.6L471.5,240.5L460.5,236.9L454.6,237.6L449.9,234.0L440.7,232.3L429.1,227.0L430.1,228.9L428.5,230.4L427.4,228.1L423.8,228.2L423.3,227.0L426.3,226.2L424.7,223.8L421.2,223.1L409.5,213.2L408.4,214.6L405.3,214.0L407.2,211.6L394.4,201.8L388.7,194.9L373.6,215.8L371.5,222.3L370.8,227.8L372.6,231.9L369.4,232.6L371.1,233.5L369.5,234.7L370.1,248.3L371.8,251.0L368.6,264.9L365.8,267.2L364.0,265.3L360.6,266.4L360.0,258.6L358.2,260.1L358.8,265.0L350.9,268.5L337.0,260.7L335.7,260.3L335.3,262.9L332.1,260.4L330.6,263.1L327.5,260.8L325.2,263.6L327.1,265.1L323.6,269.1L321.6,268.8L321.3,275.6L317.3,282.8L307.2,279.4L305.5,276.1L309.0,271.4L308.8,260.9L303.4,259.7L310.0,250.2L311.1,241.5L313.6,240.4L309.9,230.3L307.1,229.2L284.1,204.3L270.8,194.2L262.4,190.5L254.7,193.1L251.8,191.7L251.2,189.2L257.4,180.5L258.2,181.9L264.1,179.9L270.8,181.2L271.6,179.7L272.5,182.2L277.8,181.8L297.8,194.4L296.2,200.0L300.4,192.8L312.8,189.2L313.6,191.8L322.1,190.9L328.6,184.6L332.9,175.6L334.4,162.8L325.7,142.8L323.5,144.1L324.5,149.2L319.7,153.5L322.9,152.2L329.2,159.6L328.9,163.6L325.2,166.8L321.6,166.5L315.2,159.1L317.0,156.1L301.2,156.2L297.9,159.5L293.4,159.6L289.3,155.4L289.3,151.0L298.0,142.2L300.6,142.6L300.5,145.1L305.6,150.1L314.6,150.0L318.3,146.8L319.6,137.8L323.8,135.6L322.4,134.6L322.9,129.9L325.5,127.9L329.6,130.4L329.1,135.4L327.2,136.3L330.2,136.8L331.1,141.6L338.0,150.0L333.7,142.9L334.2,134.4L339.3,128.2L334.1,107.5L313.6,102.1L308.2,102.5L305.9,106.1L300.1,103.7L296.9,105.0L299.6,100.6L293.2,97.7L293.5,94.6L301.4,89.7L306.2,90.5L300.0,86.4L305.0,83.6L305.9,85.9L310.2,86.8L311.2,84.4L309.3,81.4L306.5,81.5L306.3,77.9L309.4,79.0L312.2,83.1L313.8,80.0L310.9,74.2L313.9,74.2L315.1,78.3L322.9,68.8L319.2,65.3L329.2,61.5L330.0,53.5L336.0,52.2L338.3,44.1L336.2,38.7L330.0,38.4L328.9,41.0L321.6,39.1L316.5,41.3L318.0,44.7L317.0,46.8L313.8,46.7L313.7,54.4L309.4,58.0L304.9,57.5L307.6,55.1L305.6,54.2L296.2,57.9L294.6,53.2L292.6,54.7L282.2,47.8L276.2,46.5L256.9,52.1L245.1,53.4L234.5,66.6L231.6,66.7L229.4,69.9L219.5,63.5L214.4,52.4L214.0,48.5L219.7,44.8L231.9,39.5L232.8,41.4L236.1,39.8L235.3,38.4L248.8,34.4L262.0,24.2L265.5,24.1L270.8,18.4L273.8,19.1L288.3,12.8L292.9,-1.5L281.3,-14.6L279.0,-14.6L267.0,-30.0L257.9,-30.0L244.6,-26.3L225.1,-30.0L-30.0,-30.0Z"]}};</script>
+<script>(function(){
+  var M = window.MAP, P = window.PLACES || [], root = document.getElementById("map");
+  if(!M || !root) return;
+  var NS = "http://www.w3.org/2000/svg", COS = Math.cos(35.95 * Math.PI / 180);
+  var DAY = {
+    sob:{c:"var(--red)", t:"Sobota 9.01"}, nd:{c:"var(--blue)", t:"Niedziela 10.01"},
+    pon:{c:"var(--green)", t:"Poniedziałek 11.01"}, gozo:{c:"var(--yellow)", t:"Plan B: Gozo"},
+    base:{c:"var(--pin-base)", t:"Baza"}
+  };
+  var view = "main", selected = null;
+  var card = document.getElementById("placecard"), list = document.getElementById("placelist");
+
+  function xy(v, lon, lat){ return [(lon - v.lon0) * COS * v.s, (v.lat1 - lat) * v.s]; }
+  function el(name, attrs, parent){ var e = document.createElementNS(NS, name); for(var k in attrs) e.setAttribute(k, attrs[k]); if(parent) parent.appendChild(e); return e; }
+
+  var LABELS = {
+    main:[["GOZO",14.214,36.088,""],["MALTA",14.392,35.934,""],["Comino",14.382,36.016,"small"],["Morze Śródziemne",14.26,35.84,"small"]],
+    port:[["Sliema",14.506,35.9125,"small"],["Gżira",14.484,35.9015,"small"],["Valletta",14.5035,35.8935,"small"],["Marsamxett",14.4985,35.9003,"small"],["Wielki Port",14.5225,35.8935,"small"],["Birgu",14.527,35.8845,"small"]]
+  };
+
+  function render(){
+    var v = M[view];
+    root.innerHTML = "";
+    root.setAttribute("viewBox", "0 0 " + v.w + " " + v.h);
+    root.setAttribute("aria-label", view === "main" ? "Mapa Malty, Gozo i Comino z punktami wyjazdu" : "Zbliżenie na port Valletty, Sliemę i Trzy Miasta");
+    if(view === "main"){
+      [[120,760],[300,820],[820,160],[690,90],[880,560]].forEach(function(p){
+        el("path",{d:"M"+p[0]+","+p[1]+" q12,-10 24,0 t24,0 t24,0",class:"wave"},root);
+      });
+    }
+    v.paths.forEach(function(d){ el("path",{d:d,class:"land"},root); });
+    LABELS[view].forEach(function(l){
+      var p = xy(v,l[1],l[2]), t = el("text",{x:p[0],y:p[1],class:"label "+l[3],"text-anchor":"middle"},root);
+      t.textContent = l[0];
+      if(l[0]==="Morze Śródziemne"||l[0]==="Marsamxett"||l[0]==="Wielki Port") t.setAttribute("font-style","italic");
+    });
+    var r = view === "main" ? 22 : 26;
+    var items = P.filter(function(p){ return view === "main" ? p.zone !== "port" : p.zone === "port"; });
+    if(view === "main" && P.some(function(p){ return p.zone === "port"; })){
+      items = items.concat([{id:"__port", n:"V", name:"Valletta i okolice", day:"base", lon:14.505, lat:35.902, cluster:true}]);
+    }
+    items.forEach(function(p){
+      var c = xy(v,p.lon,p.lat), g = el("g",{class:"pin"+(selected===p.id?" on":""),tabindex:"0",role:"button","aria-label":p.name,transform:"translate("+c[0].toFixed(1)+","+c[1].toFixed(1)+")"},root);
+      el("circle",{r:r+16,fill:"transparent"},g);
+      el("circle",{r:r+9,class:"halo"},g);
+      el("circle",{r:r,class:"dot",fill:(DAY[p.day]||DAY.base).c},g);
+      var t = el("text",{},g); t.textContent = p.n;
+      function go(){ if(p.cluster){ setView("port"); } else { select(p.id); } }
+      g.addEventListener("click", go);
+      g.addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); go(); } });
+    });
+    document.querySelectorAll("[data-view]").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-view")===view ? "true" : "false"); });
+  }
+
+  function setView(vw){ view = vw; render(); }
+
+  function select(id, scroll){
+    var p = P.find(function(x){ return x.id === id; }); if(!p) return;
+    selected = id;
+    var want = p.zone === "port" ? "port" : "main";
+    if(want !== view) view = want;
+    render();
+    var d = DAY[p.day] || DAY.base;
+    card.innerHTML = "";
+    var tag = document.createElement("div"); tag.className = "tag"; tag.style.color = d.c; tag.textContent = p.tag || d.t; card.appendChild(tag);
+    var h = document.createElement("h3"); h.textContent = p.name; card.appendChild(h);
+    var t = document.createElement("p"); t.textContent = p.text; card.appendChild(t);
+    if(p.q){ var a = document.createElement("a"); a.className = "go"; a.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p.q); a.target = "_blank"; a.rel = "noopener"; a.textContent = "Otwórz w Google Maps ↗"; card.appendChild(a); }
+    if(scroll) document.getElementById("mapa").scrollIntoView({behavior:"smooth", block:"start"});
+  }
+
+  if(list){
+    P.forEach(function(p){
+      var b = document.createElement("button"); b.type = "button";
+      var i = document.createElement("i"); i.style.background = (DAY[p.day]||DAY.base).c; b.appendChild(i);
+      b.appendChild(document.createTextNode(p.n + ". " + p.short));
+      b.addEventListener("click", function(){ select(p.id); });
+      list.appendChild(b);
+    });
+  }
+  document.querySelectorAll("[data-view]").forEach(function(b){ b.addEventListener("click", function(){ setView(b.getAttribute("data-view")); }); });
+  document.querySelectorAll("[data-place]").forEach(function(a){ a.addEventListener("click", function(e){ e.preventDefault(); select(a.getAttribute("data-place"), true); }); });
+  render();
 })();
 </script>
 </body>
