@@ -214,6 +214,26 @@ footer .in{padding-block:22px 40px;color:var(--muted);font-size:.9rem;display:gr
 
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.bingo .stamp{transition:none}}
 @media (max-width:420px){ .daynum{font-size:3.4rem} .bingo .t{font-size:.78rem} .bingo .w{display:none} }
+
+/* photos */
+figure.shot,figure.top,.placecard figure{margin:0;position:relative;overflow:hidden;border-radius:14px;background:var(--line)}
+figure.shot{margin-top:6px;box-shadow:0 6px 18px -10px rgba(0,0,0,.45)}
+figure.shot img,figure.top img,.placecard figure img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+figure figcaption{position:absolute;right:6px;bottom:6px;font-size:.62rem;line-height:1.2;color:#fff;background:rgba(0,0,0,.45);padding:2px 6px;border-radius:6px;max-width:calc(100% - 12px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.duo,.trio{display:grid;gap:8px;margin-top:6px}
+.duo{grid-template-columns:1fr 1fr}
+.duo figure.shot img{aspect-ratio:4/5}
+.trio{grid-template-columns:repeat(3,1fr);margin-block:10px 4px}
+.trio figure.shot{margin:0}
+.trio figure.shot img{aspect-ratio:1}
+.trio figcaption,.duo figcaption{font-size:.55rem}
+.food .card.ph{padding-top:0;overflow:hidden}
+.food .card.ph figure.top{margin:0 -16px 10px;border-radius:0}
+.placecard figure{margin-bottom:4px}
+.placecard figure img{aspect-ratio:16/9}
+details.credits{font-size:.8rem}
+details.credits summary{cursor:pointer}
+details.credits ul{padding-left:18px;margin:8px 0;display:grid;gap:3px}
 </style>
 </head>
 <body>
@@ -299,11 +319,11 @@ footer .in{padding-block:22px 40px;color:var(--muted);font-size:.9rem;display:gr
     <div class="dayhead"><div class="daynum">10</div><div class="eyebrow">Niedziela</div><h2>Ryby, skały i trzy miasta</h2></div>
     <p class="lead">Jedyny dzień tygodnia, kiedy w porcie odbywa się to, po co tam jedziemy.</p>
     <ol class="tl">
-      <li class="stop key"><time>9:30</time><div class="b"><h3>Marsaxlokk i targ rybny</h3><p>Wioska rybacka i niedzielny targ. W porcie kołyszą się luzzu, niebiesko-żółte łodzie z okiem na dziobie, żeby widziały drogę do domu.</p><div class="chips"><a class="chip" href="#mapa" data-place="marsaxlokk">na mapie</a><span class="chip">fotobingo 1</span></div></div></li>
-      <li class="stop"><time>11:00</time><div class="b"><h3>Basen wykuty przez morze</h3><p>Trzy kwadranse ścieżką po skałach do St Peter's Pool. Turkusowa woda i białe półki skalne. Kąpiel dla odważnych, woda ma szesnaście stopni.</p><div class="chips"><span class="chip walk">ok. 45 min pieszo</span><a class="chip" href="#mapa" data-place="stpeters">na mapie</a></div></div></li>
+      <li class="stop key"><time>9:30</time><div class="b"><h3>Marsaxlokk i targ rybny</h3><p>Wioska rybacka i niedzielny targ. W porcie kołyszą się luzzu, niebiesko-żółte łodzie z okiem na dziobie, żeby widziały drogę do domu.</p><figure class="shot"><img src="img/marsaxlokk.jpg" alt="Kolorowe łodzie luzzu w porcie Marsaxlokk" loading="lazy" decoding="async"><figcaption>fot. Kritzolina · CC BY-SA 4.0</figcaption></figure><div class="chips"><a class="chip" href="#mapa" data-place="marsaxlokk">na mapie</a><span class="chip">fotobingo 1</span></div></div></li>
+      <li class="stop"><time>11:00</time><div class="b"><h3>Basen wykuty przez morze</h3><p>Trzy kwadranse ścieżką po skałach do St Peter's Pool. Turkusowa woda i białe półki skalne. Kąpiel dla odważnych, woda ma szesnaście stopni.</p><figure class="shot"><img src="img/stpeters.jpg" alt="Turkusowa woda St Peter's Pool między białymi skałami" loading="lazy" decoding="async"><figcaption>fot. Diego Delso · CC BY-SA 4.0</figcaption></figure><div class="chips"><span class="chip walk">ok. 45 min pieszo</span><a class="chip" href="#mapa" data-place="stpeters">na mapie</a></div></div></li>
       <li class="stop"><time>13:00</time><div class="b"><h3>Lunch w porcie</h3><p>Ryba dnia albo ftira, czyli maltańska kanapka, której nie da się zjeść elegancko.</p></div></li>
-      <li class="stop"><time>15:00</time><div class="b"><h3>Trzy Miasta</h3><p>Rejs przez Wielki Port do Birgu i Senglei. Uliczki z kolorowymi drzwiami i ogród Gardjola na samym cyplu, z widokiem z każdej pocztówki.</p><div class="chips"><span class="chip boat">prom przez port</span><a class="chip" href="#mapa" data-place="gardjola">na mapie</a></div></div></li>
-      <li class="stop key"><time>17:15</time><div class="b"><h3>Zachód słońca nad Vallettą</h3><p>Ogrody Upper Barrakka, najwyższy taras nad portem. Potem kolacja w stolicy, w uliczkach pełnych zamkniętych drewnianych balkonów.</p><div class="chips"><a class="chip" href="#mapa" data-place="barrakka">na mapie</a></div></div></li>
+      <li class="stop"><time>15:00</time><div class="b"><h3>Trzy Miasta</h3><p>Rejs przez Wielki Port do Birgu i Senglei. Uliczki z kolorowymi drzwiami i ogród Gardjola na samym cyplu, z widokiem z każdej pocztówki.</p><div class="duo"><figure class="shot"><img src="img/birgu.jpg" alt="Uliczka w Birgu z kościołem i balkonami" loading="lazy" decoding="async"><figcaption>fot. Panek · CC BY-SA 4.0</figcaption></figure><figure class="shot"><img src="img/gardjola.jpg" alt="Widok na port i Vallettę przez okno wieżyczki Gardjola" loading="lazy" decoding="async"><figcaption>fot. Txllxt TxllxT · CC BY-SA 4.0</figcaption></figure></div><div class="chips"><span class="chip boat">prom przez port</span><a class="chip" href="#mapa" data-place="gardjola">na mapie</a></div></div></li>
+      <li class="stop key"><time>17:15</time><div class="b"><h3>Zachód słońca nad Vallettą</h3><p>Ogrody Upper Barrakka, najwyższy taras nad portem. Potem kolacja w stolicy, w uliczkach pełnych zamkniętych drewnianych balkonów.</p><figure class="shot"><img src="img/barrakka.jpg" alt="Armaty Saluting Battery i Wielki Port widziane z Upper Barrakka" loading="lazy" decoding="async"><figcaption>fot. Anton Zelenov · CC BY-SA 4.0</figcaption></figure><div class="chips"><a class="chip" href="#mapa" data-place="barrakka">na mapie</a></div></div></li>
     </ol>
   </div>
 </section>
@@ -313,15 +333,15 @@ footer .in{padding-block:22px 40px;color:var(--muted);font-size:.9rem;display:gr
     <div class="dayhead"><div class="daynum">11</div><div class="eyebrow">Poniedziałek</div><h2>Rycerze, cisza i krawędź wyspy</h2></div>
     <p class="lead">Rano złoto, w południe huk armat, wieczorem dwieście pięćdziesiąt metrów nad morzem.</p>
     <ol class="tl">
-      <li class="stop"><time>8:30</time><div class="b"><h3>Do stolicy promem</h3><p>Valletta wyrasta prosto z wody, najlepiej oglądać ją od strony morza.</p><div class="chips"><span class="chip boat">10 min promem</span></div></div></li>
-      <li class="stop key"><time>9:00</time><div class="b"><h3>Konkatedra św. Jana</h3><p>Z zewnątrz skromna, w środku cała ze złota. Na podłodze marmurowe nagrobki rycerzy, w oratorium jedyny obraz, który Caravaggio podpisał.</p><div class="chips"><a class="chip" href="#mapa" data-place="katedra">na mapie</a></div></div></li>
+      <li class="stop"><time>8:30</time><div class="b"><h3>Do stolicy promem</h3><p>Valletta wyrasta prosto z wody, najlepiej oglądać ją od strony morza.</p><figure class="shot"><img src="img/valletta.jpg" alt="Panorama Valletty z kopułą widziana od strony morza" loading="lazy" decoding="async"><figcaption>fot. Mandyy88 · CC BY-SA 4.0</figcaption></figure><div class="chips"><span class="chip boat">10 min promem</span></div></div></li>
+      <li class="stop key"><time>9:00</time><div class="b"><h3>Konkatedra św. Jana</h3><p>Z zewnątrz skromna, w środku cała ze złota. Na podłodze marmurowe nagrobki rycerzy, w oratorium jedyny obraz, który Caravaggio podpisał.</p><figure class="shot"><img src="img/katedra.jpg" alt="Złote wnętrze Konkatedry św. Jana" loading="lazy" decoding="async"><figcaption>fot. Julian Lupyan · CC0</figcaption></figure><div class="chips"><a class="chip" href="#mapa" data-place="katedra">na mapie</a></div></div></li>
       <li class="stop"><time>12:00</time><div class="b"><h3>Strzał w południe</h3><p>Armaty nad portem strzelają punktualnie o dwunastej. Telefon w zwolnione tempo.</p><div class="chips"><span class="chip">fotobingo 6</span></div></div></li>
-      <li class="stop key"><time>14:00</time><div class="b"><h3>Mdina, Ciche Miasto</h3><p>Dawna stolica w murach, w której prawie nie jeżdżą samochody. Brama z „Gry o Tron”, słynne niebieskie drzwi i kawiarnia na murach, gdzie kawałek ciasta urodzinowego ma najlepszy widok na wyspie.</p><div class="chips"><a class="chip" href="#mapa" data-place="mdina">na mapie</a><span class="chip">fotobingo 7 i 8</span></div></div></li>
-      <li class="stop key"><time>17:15</time><div class="b"><h3>Klify Dingli</h3><p>Najwyższe klify wyspy i słońce wpadające do morza. Ostatni zachód tego wyjazdu.</p><div class="chips"><a class="chip" href="#mapa" data-place="dingli">na mapie</a></div></div></li>
+      <li class="stop key"><time>14:00</time><div class="b"><h3>Mdina, Ciche Miasto</h3><p>Dawna stolica w murach, w której prawie nie jeżdżą samochody. Brama z „Gry o Tron”, słynne niebieskie drzwi i kawiarnia na murach, gdzie kawałek ciasta urodzinowego ma najlepszy widok na wyspie.</p><figure class="shot"><img src="img/mdina.jpg" alt="Główna brama Mdiny i most nad fosą" loading="lazy" decoding="async"><figcaption>fot. Laredawg · CC BY-SA 4.0</figcaption></figure><div class="chips"><a class="chip" href="#mapa" data-place="mdina">na mapie</a><span class="chip">fotobingo 7 i 8</span></div></div></li>
+      <li class="stop key"><time>17:15</time><div class="b"><h3>Klify Dingli</h3><p>Najwyższe klify wyspy i słońce wpadające do morza. Ostatni zachód tego wyjazdu.</p><figure class="shot"><img src="img/dingli.jpg" alt="Kaplica na klifach Dingli o zachodzie słońca" loading="lazy" decoding="async"><figcaption>fot. Maltaphotographer · CC BY-SA 4.0</figcaption></figure><div class="chips"><a class="chip" href="#mapa" data-place="dingli">na mapie</a></div></div></li>
     </ol>
     <details class="alt">
       <summary>Wersja na wyjątkowo słoneczny dzień</summary>
-      <p>Jeśli pogoda dopisze, zamiast tego może być Gozo: sąsiednia wyspa z twierdzą na wzgórzu, plażą z czerwonego piasku i skałami, gdzie Daenerys brała ślub. Decyzja zapadnie rano przy śniadaniu. Punkty z żółtymi kropkami na mapie.</p>
+      <p>Jeśli pogoda dopisze, zamiast tego może być Gozo: sąsiednia wyspa z twierdzą na wzgórzu, plażą z czerwonego piasku i skałami, gdzie Daenerys brała ślub. Decyzja zapadnie rano przy śniadaniu. Punkty z żółtymi kropkami na mapie.</p><div class="trio"><figure class="shot"><img src="img/cittadella.jpg" alt="Twierdza Cittadella na wzgórzu w Gozo" loading="lazy" decoding="async"><figcaption>fot. Matthew Benn · CC BY-SA 4.0</figcaption></figure><figure class="shot"><img src="img/ramla.jpg" alt="Rudy piasek plaży Ramla Bay" loading="lazy" decoding="async"><figcaption>fot. Bellina 09 · CC BY-SA 4.0</figcaption></figure><figure class="shot"><img src="img/dwejra.jpg" alt="Skalny tunel nad Inland Sea w Dwejrze" loading="lazy" decoding="async"><figcaption>fot. Bellina 09 · CC BY-SA 4.0</figcaption></figure></div>
     </details>
   </div>
 </section>
@@ -367,7 +387,7 @@ footer .in{padding-block:22px 40px;color:var(--muted);font-size:.9rem;display:gr
     <div class="eyebrow muted">Do spróbowania</div>
     <h2>Smaki Malty</h2>
     <div class="food">
-      <div class="card"><b>Pastizzi</b><p>Ciepłe ciasto francuskie z ricottą albo groszkiem. Ok. 1 € za sztukę, je się z ręki.</p></div>
+      <div class="card ph"><figure class="top"><img src="img/pastizzi.jpg" alt="Złociste pastizzi na talerzu" loading="lazy" decoding="async"><figcaption>fot. Renata Apan · CC BY-SA 4.0</figcaption></figure><b>Pastizzi</b><p>Ciepłe ciasto francuskie z ricottą albo groszkiem. Ok. 1 € za sztukę, je się z ręki.</p></div>
       <div class="card"><b>Kinnie</b><p>Maltańska oranżada z gorzkich pomarańczy i ziół. Smakuje jak nic innego.</p></div>
       <div class="card"><b>Ftira</b><p>Okrągły chleb z tuńczykiem, kaparami, oliwkami i pomidorami. Idealny lunch.</p></div>
       <div class="card"><b>Imqaret</b><p>Smażone ciastka z daktylami, najlepiej prosto z ulicznego straganu.</p></div>
@@ -425,7 +445,7 @@ footer .in{padding-block:22px 40px;color:var(--muted);font-size:.9rem;display:gr
 
 <footer>
   <div class="tiles thin" aria-hidden="true"></div>
-  <div class="in"><span>Nie zdradzaj nikomu, co jest w zapieczętowanej karcie. I tak nie wiesz.</span></div>
+  <div class="in"><details class="credits"><summary>Zdjęcia: Wikimedia Commons</summary><ul><li><a href="https://commons.wikimedia.org/wiki/File:Luzzu_in_Marsaxlokk_03.jpg" target="_blank" rel="noopener">Kolorowe łodzie luzzu w porcie Marsaxlokk</a>: Kritzolina, CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Piscina_de_San_Pedro,_Marsaxlokk,_isla_de_Malta,_Malta,_2021-08-21,_DD_19.jpg" target="_blank" rel="noopener">Turkusowa woda St Peter's Pool między białymi skałami</a>: Diego Delso, CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:St_lawrence_street_birgu.jpg" target="_blank" rel="noopener">Uliczka w Birgu z kościołem i balkonami</a>: Panek, CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Malta_-_Senglea_-_Gardjola_Gardens_-_La_Guardiola_Safe_Haven_Gardens_-_Echaugette_(reconstructed)_02.jpg" target="_blank" rel="noopener">Widok na port i Vallettę przez okno wieżyczki Gardjola</a>: Txllxt TxllxT, CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Saluting_battery_from_Upper_Barrakka_gardens.jpg" target="_blank" rel="noopener">Armaty Saluting Battery i Wielki Port widziane z Upper Barrakka</a>: Anton Zelenov, CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:St_Sebastian_Curtain_(cropped).jpg" target="_blank" rel="noopener">Panorama Valletty z kopułą widziana od strony morza</a>: Mandyy88, CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Nave_of_St._John%27s_Co-Cathedral.jpg" target="_blank" rel="noopener">Złote wnętrze Konkatedry św. Jana</a>: Julian Lupyan, CC0</li><li><a href="https://commons.wikimedia.org/wiki/File:Mdina_Main_Gate_-_01.jpg" target="_blank" rel="noopener">Główna brama Mdiny i most nad fosą</a>: Laredawg, CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:St._Mary_Magdalene_Chapel_at_sunset_(Dingli_Cliffs).jpg" target="_blank" rel="noopener">Kaplica na klifach Dingli o zachodzie słońca</a>: Maltaphotographer, CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Citadel-Gozo.jpg" target="_blank" rel="noopener">Twierdza Cittadella na wzgórzu w Gozo</a>: Matthew Benn, CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Ramla_l-Hamra_Bay,_Gozo.jpg" target="_blank" rel="noopener">Rudy piasek plaży Ramla Bay</a>: Bellina 09, CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Inland_sea_at_Dwejra,_Gozo.jpg" target="_blank" rel="noopener">Skalny tunel nad Inland Sea w Dwejrze</a>: Bellina 09, CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Traditional_Maltese_pastry_-_pastizzi.jpg" target="_blank" rel="noopener">Złociste pastizzi na talerzu</a>: Renata Apan, CC BY-SA 4.0</li></ul><p>Licencje: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pl" target="_blank" rel="noopener">CC BY-SA 4.0</a> i <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.pl" target="_blank" rel="noopener">CC0</a>. Zdjęcia przeskalowane.</p></details><span>Nie zdradzaj nikomu, co jest w zapieczętowanej karcie. I tak nie wiesz.</span></div>
 </footer>
 
 <script>
@@ -433,17 +453,17 @@ window.PLACES = [
   {id:"lotnisko", n:"1", short:"Lotnisko", name:"Lotnisko Malta", day:"sob", zone:"main", lon:14.4775, lat:35.8575, text:"Tu lądujemy w sobotę o 16:50 i stąd odlatujemy we wtorek rano.", q:"Malta International Airport"},
   {id:"hotel", n:"2", short:"Hotel", name:"Nasz hotel w Gżirze", day:"base", zone:"port", lon:14.4950, lat:35.9038, text:"Hotel przy promenadzie, kilka kroków od morza. Stąd do Valletty płynie się promem dziesięć minut.", q:"Gzira Malta"},
   {id:"tajemnica", n:"?", short:"Sobota, 20:00", name:"Sobota, 20:00", tag:"Tajemnica", day:"sob", zone:"main", lon:14.47, lat:36.035, text:"Tego miejsca nie ma na mapie. Jeszcze."},
-  {id:"marsaxlokk", n:"3", short:"Marsaxlokk", name:"Marsaxlokk", day:"nd", zone:"main", lon:14.5440, lat:35.8420, text:"Wioska rybacka z niedzielnym targiem i setkami kolorowych łodzi luzzu w porcie.", q:"Marsaxlokk"},
-  {id:"stpeters", n:"4", short:"St Peter's Pool", name:"St Peter's Pool", day:"nd", zone:"main", lon:14.5625, lat:35.8330, text:"Naturalny basen w skałach z turkusową wodą. Białe półki skalne, z których odważni skaczą do morza.", q:"St Peter's Pool Malta"},
-  {id:"birgu", n:"5", short:"Birgu", name:"Birgu, jedno z Trzech Miast", day:"nd", zone:"port", lon:14.5225, lat:35.8873, text:"Najstarsze z Trzech Miast, starsze od Valletty. Wąskie uliczki, kolorowe drzwi i jachty w marinie.", q:"Birgu Malta"},
-  {id:"gardjola", n:"6", short:"Gardjola", name:"Ogród Gardjola, Senglea", day:"nd", zone:"port", lon:14.5160, lat:35.8893, text:"Mały ogród na końcu cypla z wieżyczką, na której wyrzeźbiono oko i ucho. Widok na cały Wielki Port i Vallettę.", q:"Gardjola Gardens Senglea"},
-  {id:"barrakka", n:"7", short:"Upper Barrakka", name:"Upper Barrakka Gardens", day:"nd", zone:"port", lon:14.5125, lat:35.8950, text:"Taras z arkadami nad Wielkim Portem. W niedzielę zachód słońca, w poniedziałek wystrzał armat w samo południe.", q:"Upper Barrakka Gardens"},
-  {id:"katedra", n:"8", short:"Konkatedra", name:"Konkatedra św. Jana", day:"pon", zone:"port", lon:14.5126, lat:35.8977, text:"Najbogatsze wnętrze na Malcie: złoto, marmurowe nagrobki rycerzy i dwa obrazy Caravaggia.", q:"St John's Co-Cathedral Valletta"},
-  {id:"mdina", n:"9", short:"Mdina", name:"Mdina, Ciche Miasto", day:"pon", zone:"main", lon:14.4033, lat:35.8858, text:"Średniowieczne miasto w murach. Brama z „Gry o Tron”, niebieskie drzwi i ciasto z widokiem na pół wyspy.", q:"Mdina Gate"},
-  {id:"dingli", n:"10", short:"Klify Dingli", name:"Klify Dingli", day:"pon", zone:"main", lon:14.3830, lat:35.8560, text:"Najwyższe klify Malty, ok. 250 m nad morzem. Miejsce na ostatni zachód słońca.", q:"Dingli Cliffs"},
-  {id:"cittadella", n:"11", short:"Cittadella", name:"Cittadella, Gozo", day:"gozo", zone:"main", lon:14.2395, lat:36.0465, text:"Twierdza na wzgórzu w samym środku Gozo. Z murów widać całą wyspę.", q:"Cittadella Victoria Gozo"},
-  {id:"ramla", n:"12", short:"Ramla Bay", name:"Ramla Bay, Gozo", day:"gozo", zone:"main", lon:14.2840, lat:36.0620, text:"Plaża z rudoczerwonym piaskiem, w zimie prawie pusta.", q:"Ramla Bay Gozo"},
-  {id:"dwejra", n:"13", short:"Dwejra", name:"Dwejra, Gozo", day:"gozo", zone:"main", lon:14.1900, lat:36.0480, text:"Skały, przy których stał słynny łuk Azure Window. Kręcono tu ślub Daenerys z „Gry o Tron”.", q:"Dwejra Bay Gozo"}
+  {id:"marsaxlokk", n:"3", short:"Marsaxlokk", name:"Marsaxlokk", day:"nd", zone:"main", lon:14.5440, lat:35.8420, text:"Wioska rybacka z niedzielnym targiem i setkami kolorowych łodzi luzzu w porcie.", img:"img/marsaxlokk.jpg", cr:"fot. Kritzolina · CC BY-SA 4.0", q:"Marsaxlokk"},
+  {id:"stpeters", n:"4", short:"St Peter's Pool", name:"St Peter's Pool", day:"nd", zone:"main", lon:14.5625, lat:35.8330, text:"Naturalny basen w skałach z turkusową wodą. Białe półki skalne, z których odważni skaczą do morza.", img:"img/stpeters.jpg", cr:"fot. Diego Delso · CC BY-SA 4.0", q:"St Peter's Pool Malta"},
+  {id:"birgu", n:"5", short:"Birgu", name:"Birgu, jedno z Trzech Miast", day:"nd", zone:"port", lon:14.5225, lat:35.8873, text:"Najstarsze z Trzech Miast, starsze od Valletty. Wąskie uliczki, kolorowe drzwi i jachty w marinie.", img:"img/birgu.jpg", cr:"fot. Panek · CC BY-SA 4.0", q:"Birgu Malta"},
+  {id:"gardjola", n:"6", short:"Gardjola", name:"Ogród Gardjola, Senglea", day:"nd", zone:"port", lon:14.5160, lat:35.8893, text:"Mały ogród na końcu cypla z wieżyczką, na której wyrzeźbiono oko i ucho. Widok na cały Wielki Port i Vallettę.", img:"img/gardjola.jpg", cr:"fot. Txllxt TxllxT · CC BY-SA 4.0", q:"Gardjola Gardens Senglea"},
+  {id:"barrakka", n:"7", short:"Upper Barrakka", name:"Upper Barrakka Gardens", day:"nd", zone:"port", lon:14.5125, lat:35.8950, text:"Taras z arkadami nad Wielkim Portem. W niedzielę zachód słońca, w poniedziałek wystrzał armat w samo południe.", img:"img/barrakka.jpg", cr:"fot. Anton Zelenov · CC BY-SA 4.0", q:"Upper Barrakka Gardens"},
+  {id:"katedra", n:"8", short:"Konkatedra", name:"Konkatedra św. Jana", day:"pon", zone:"port", lon:14.5126, lat:35.8977, text:"Najbogatsze wnętrze na Malcie: złoto, marmurowe nagrobki rycerzy i dwa obrazy Caravaggia.", img:"img/katedra.jpg", cr:"fot. Julian Lupyan · CC0", q:"St John's Co-Cathedral Valletta"},
+  {id:"mdina", n:"9", short:"Mdina", name:"Mdina, Ciche Miasto", day:"pon", zone:"main", lon:14.4033, lat:35.8858, text:"Średniowieczne miasto w murach. Brama z „Gry o Tron”, niebieskie drzwi i ciasto z widokiem na pół wyspy.", img:"img/mdina.jpg", cr:"fot. Laredawg · CC BY-SA 4.0", q:"Mdina Gate"},
+  {id:"dingli", n:"10", short:"Klify Dingli", name:"Klify Dingli", day:"pon", zone:"main", lon:14.3830, lat:35.8560, text:"Najwyższe klify Malty, ok. 250 m nad morzem. Miejsce na ostatni zachód słońca.", img:"img/dingli.jpg", cr:"fot. Maltaphotographer · CC BY-SA 4.0", q:"Dingli Cliffs"},
+  {id:"cittadella", n:"11", short:"Cittadella", name:"Cittadella, Gozo", day:"gozo", zone:"main", lon:14.2395, lat:36.0465, text:"Twierdza na wzgórzu w samym środku Gozo. Z murów widać całą wyspę.", img:"img/cittadella.jpg", cr:"fot. Matthew Benn · CC BY-SA 4.0", q:"Cittadella Victoria Gozo"},
+  {id:"ramla", n:"12", short:"Ramla Bay", name:"Ramla Bay, Gozo", day:"gozo", zone:"main", lon:14.2840, lat:36.0620, text:"Plaża z rudoczerwonym piaskiem, w zimie prawie pusta.", img:"img/ramla.jpg", cr:"fot. Bellina 09 · CC BY-SA 4.0", q:"Ramla Bay Gozo"},
+  {id:"dwejra", n:"13", short:"Dwejra", name:"Dwejra, Gozo", day:"gozo", zone:"main", lon:14.1900, lat:36.0480, text:"Skały, przy których stał słynny łuk Azure Window. Kręcono tu ślub Daenerys z „Gry o Tron”.", img:"img/dwejra.jpg", cr:"fot. Bellina 09 · CC BY-SA 4.0", q:"Dwejra Bay Gozo"}
 ];
 
 (function(){
@@ -554,6 +574,12 @@ window.PLACES = [
     render();
     var d = DAY[p.day] || DAY.base;
     card.innerHTML = "";
+    if(p.img){
+      var f = document.createElement("figure"), im = document.createElement("img");
+      im.src = p.img; im.alt = p.name; im.decoding = "async"; f.appendChild(im);
+      if(p.cr){ var fc = document.createElement("figcaption"); fc.textContent = p.cr; f.appendChild(fc); }
+      card.appendChild(f);
+    }
     var tag = document.createElement("div"); tag.className = "tag"; tag.style.color = d.c; tag.textContent = p.tag || d.t; card.appendChild(tag);
     var h = document.createElement("h3"); h.textContent = p.name; card.appendChild(h);
     var t = document.createElement("p"); t.textContent = p.text; card.appendChild(t);
